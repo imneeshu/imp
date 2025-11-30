@@ -1,0 +1,46 @@
+# GitHub Pages Jekyll Configuration
+
+title: Engineering Mathematics 1 - Study Guide
+description: Complete study guide for BAS103 - All concepts, formulas, and expected questions
+
+# Markdown settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  math_engine: mathjax
+  math_engine_opts:
+    preview: true
+    preview_as_code: true
+
+# Include all files
+include:
+  - "*.md"
+  - "*.html"
+
+# Exclude unnecessary files
+exclude:
+  - README.md
+  - DEPLOYMENT.md
+
+# Navigation
+navigation:
+  - title: Home
+    url: /
+  - title: Matrices
+    url: /01-Matrices.html
+  - title: Partial Derivatives
+    url: /02-Partial-Derivatives.html
+  - title: Jacobians
+    url: /03-Jacobians.html
+  - title: Multiple Integrals
+    url: /04-Multiple-Integrals.html
+  - title: Vector Calculus
+    url: /05-Vector-Calculus.html
+  - title: Curve Tracing
+    url: /06-Curve-Tracing.html
+  - title: Maxima & Minima
+    url: /07-Maxima-Minima.html
+  - title: Expected Questions
+    url: /08-Expected-Questions.html
+

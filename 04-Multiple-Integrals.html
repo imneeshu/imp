@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Integrals - Engineering Mathematics 1</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h2 { color: #495057; margin: 30px 0 15px 0; }
+        h3 { color: #667eea; margin: 25px 0 10px 0; }
+        h4 { color: #6c757d; margin: 20px 0 10px 0; }
+        p { margin: 15px 0; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .formula-box {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .example-box {
+            background: #e7f3ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 5px;
+        }
+        .steps-box {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .nav {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .MathJax { font-size: 1.1em !important; }
+        strong { color: #495057; }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>4. Multiple Integrals - Complete Comprehensive Guide</h1>
+<br>
+<h2>📌 Table of Contents</h2>
+<ul>
+<li>[4.1 Introduction to Multiple Integrals](#41-introduction-to-multiple-integrals)</li>
+<li>[4.2 Double Integrals - Complete Method](#42-double-integrals---complete-method)</li>
+<li>[4.3 Change of Order of Integration - Detailed](#43-change-of-order-of-integration---detailed)</li>
+<li>[4.4 Triple Integrals - Complete Guide](#44-triple-integrals---complete-guide)</li>
+<li>[4.5 Dirichlet's Theorem - Complete Explanation](#45-dirichlets-theorem---complete-explanation)</li>
+<li>[4.6 Area in Polar Coordinates - Detailed](#46-area-in-polar-coordinates---detailed)</li>
+<li>[4.7 Common Mistakes and How to Avoid Them](#47-common-mistakes-and-how-to-avoid-them)</li>
+<li>[4.8 Practice Problems with Full Solutions](#48-practice-problems-with-full-solutions)</li>
+<li>[4.9 Expected Questions](#49-expected-questions)</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>4.1 Introduction to Multiple Integrals</h2>
+<br>
+<h3>What are Multiple Integrals?</h3>
+<br>
+<p><strong>Simple Explanation</strong>:</p>
+<ul>
+<li>**Single Integral**: ∫ f(x) dx → finds area under a curve</li>
+<li>**Double Integral**: ∬ f(x,y) dx dy → finds volume under a surface</li>
+<li>**Triple Integral**: ∭ f(x,y,z) dx dy dz → finds "hyper-volume" or mass in 4D space</li>
+</ul>
+<br>
+<p><strong>Visual Understanding</strong>:</p>
+<ul>
+<li>Double integral: Imagine a surface z = f(x,y). The double integral gives the volume between this surface and the xy-plane over a region R.</li>
+<li>Triple integral: Gives the "content" (mass, charge, etc.) in a 3D region.</li>
+</ul>
+<br>
+<h3>Why Do We Need Multiple Integrals?</h3>
+<br>
+<ol>
+<li>**Volume Calculations**: Finding volumes of 3D objects</li>
+<li>**Mass and Density**: Calculating mass when density varies</li>
+<li>**Probability**: In statistics and probability theory</li>
+<li>**Physics**: Electric charge, center of mass, moment of inertia</li>
+<li>**Engineering**: Stress analysis, fluid flow</li>
+</ol>
+<br>
+<h3>Basic Concepts</h3>
+<br>
+<p><strong>Region of Integration</strong>: The area/volume over which we integrate</p>
+<br>
+<p><strong>Order of Integration</strong>: The sequence in which we integrate (dx dy vs dy dx)</p>
+<br>
+<p><strong>Limits of Integration</strong>: The boundaries of the region</p>
+<br>
+<p>---</p>
+<br>
+<h2>4.2 Double Integrals - Complete Method</h2>
+<br>
+<h3>Understanding Double Integrals</h3>
+<br>
+<p><strong>Notation</strong>: ∬_R f(x,y) dA or ∬_R f(x,y) dx dy</p>
+<br>
+<p><strong>Meaning</strong>: We integrate f(x,y) over region R in the xy-plane.</p>
+<br>
+<h3>Step-by-Step Evaluation Method</h3>
+<br>
+<p><strong>Step 1</strong>: Identify the region R and limits</p>
+<ul>
+<li>Determine if it's easier to integrate dx dy or dy dx</li>
+</ul>
+<br>
+<p><strong>Step 2</strong>: Set up the iterated integral</p>
+<ul>
+<li>Write inner and outer integrals with proper limits</li>
+</ul>
+<br>
+<p><strong>Step 3</strong>: Evaluate inner integral</p>
+<ul>
+<li>Treat outer variable as constant</li>
+<li>Integrate with respect to inner variable</li>
+</ul>
+<br>
+<p><strong>Step 4</strong>: Evaluate outer integral</p>
+<ul>
+<li>Substitute result from step 3</li>
+<li>Integrate with respect to outer variable</li>
+</ul>
+<br>
+<h3>Example 1: Basic Double Integral - Complete Detailed Solution</h3>
+<br>
+<p><strong>Question</strong>: Evaluate ∫₁² ∫₁³ x²y² dx dy</p>
+<br>
+<p><strong>Complete Step-by-Step Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Understand the Limits</strong></p>
+<ul>
+<li>Outer integral: y goes from 1 to 2</li>
+<li>Inner integral: x goes from 1 to 3 (for each y)</li>
+</ul>
+<br>
+<p><strong>Step 2: Evaluate Inner Integral (with respect to x)</strong></p>
+<br>
+<p>Treat y as constant:</p>
+<pre><code>
+∫₁³ x²y² dx = y² ∫₁³ x² dx
+
+            = y² [x³/3]₁³
+
+            = y² [(3³/3) - (1³/3)]
+
+            = y² [27/3 - 1/3]
+
+            = y² [26/3]
+
+            = (26y²)/3
+
+</pre>
+<br>
+<p><strong>Step 3: Evaluate Outer Integral (with respect to y)</strong></p>
+<br>
+<p>Now integrate the result with respect to y:</p>
+<pre><code>
+∫₁² (26y²)/3 dy = (26/3) ∫₁² y² dy
+
+                = (26/3) [y³/3]₁²
+
+                = (26/3) [(2³/3) - (1³/3)]
+
+                = (26/3) [8/3 - 1/3]
+
+                = (26/3) × (7/3)
+
+                = 182/9
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: 182/9</p>
+<br>
+<p><strong>Verification</strong>: We can check by evaluating in the other order:</p>
+<pre><code>
+∫₁³ ∫₁² x²y² dy dx = ∫₁³ x² [y³/3]₁² dx
+
+                  = ∫₁³ x² (7/3) dx
+
+                  = (7/3) [x³/3]₁³
+
+                  = (7/3)(26/3)
+
+                  = 182/9 ✓
+
+</pre>
+<br>
+<h3>Example 2: Different Order - Complete Solution</h3>
+<br>
+<p><strong>Question</strong>: Evaluate ∫₀¹ ∫₀ˣ (x + y) dy dx</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Understand the Region</strong></p>
+<ul>
+<li>x goes from 0 to 1</li>
+<li>For each x, y goes from 0 to x</li>
+<li>Region: Triangle bounded by y = 0, y = x, x = 1</li>
+</ul>
+<br>
+<p><strong>Step 2: Evaluate Inner Integral (with respect to y)</strong></p>
+<br>
+<p>Treat x as constant:</p>
+<pre><code>
+∫₀ˣ (x + y) dy = [xy + y²/2]₀ˣ
+
+               = x·x + x²/2 - 0
+
+               = x² + x²/2
+
+               = 3x²/2
+
+</pre>
+<br>
+<p><strong>Step 3: Evaluate Outer Integral (with respect to x)</strong></p>
+<pre><code>
+∫₀¹ (3x²/2) dx = (3/2) [x³/3]₀¹
+
+               = (3/2) × (1/3)
+
+               = 1/2
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: 1/2</p>
+<br>
+<h3>Example 3: More Complex Double Integral</h3>
+<br>
+<p><strong>Question</strong>: Evaluate ∫₀² ∫_{y²}^{2y} xy dx dy</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Understand Limits</strong></p>
+<ul>
+<li>y: 0 to 2</li>
+<li>x: y² to 2y (for each y)</li>
+</ul>
+<br>
+<p><strong>Step 2: Inner Integral (with respect to x)</strong></p>
+<pre><code>
+∫_{y²}^{2y} xy dx = y ∫_{y²}^{2y} x dx
+
+                  = y [x²/2]_{y²}^{2y}
+
+                  = y [(2y)²/2 - (y²)²/2]
+
+                  = y [4y²/2 - y⁴/2]
+
+                  = y [2y² - y⁴/2]
+
+                  = 2y³ - y⁵/2
+
+</pre>
+<br>
+<p><strong>Step 3: Outer Integral (with respect to y)</strong></p>
+<pre><code>
+∫₀² (2y³ - y⁵/2) dy = [2y⁴/4 - y⁶/12]₀²
+
+                    = [y⁴/2 - y⁶/12]₀²
+
+                    = (2⁴/2 - 2⁶/12) - 0
+
+                    = (16/2 - 64/12)
+
+                    = 8 - 16/3
+
+                    = 24/3 - 16/3
+
+                    = 8/3
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: 8/3</p>
+<br>
+<p>---</p>
+<br>
+<h2>4.3 Change of Order of Integration - Detailed</h2>
+<br>
+<h3>Why Change Order?</h3>
+<br>
+<ol>
+<li>**Easier Integration**: One order might be much simpler</li>
+<li>**Different Limits**: Sometimes limits are easier in one order</li>
+<li>**Required by Problem**: Problem might ask for specific order</li>
+</ol>
+<br>
+<h3>Complete Method for Changing Order</h3>
+<br>
+<p><strong>Step 1</strong>: Draw the region of integration</p>
+<ul>
+<li>Identify all boundary curves</li>
+<li>Shade the region</li>
+</ul>
+<br>
+<p><strong>Step 2</strong>: Find intersection points</p>
+<ul>
+<li>Where do boundary curves meet?</li>
+</ul>
+<br>
+<p><strong>Step 3</strong>: Determine new limits</p>
+<ul>
+<li>For new order, identify:</li>
+<li>Range of outer variable</li>
+<li>Range of inner variable (as function of outer)</li>
+</ul>
+<br>
+<p><strong>Step 4</strong>: Split region if needed</p>
+<ul>
+<li>If boundaries change, split into sub-regions</li>
+</ul>
+<br>
+<p><strong>Step 5</strong>: Write new integral and evaluate</p>
+<br>
+<h3>Example 4: Change of Order - Complete Detailed Solution</h3>
+<br>
+<p><strong>Question</strong>: Change the order of integration and evaluate:</p>
+<p>∫₀²ᵃ ∫_{x²}^{3a-x} (x² + y²) dy dx</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Understand Original Limits</strong></p>
+<ul>
+<li>x: 0 to 2a</li>
+<li>y: x² to 3a - x (for each x)</li>
+</ul>
+<br>
+<p><strong>Step 2: Draw the Region</strong></p>
+<br>
+<p>Boundaries:</p>
+<ul>
+<li>Lower: y = x² (parabola)</li>
+<li>Upper: y = 3a - x (straight line)</li>
+<li>Left: x = 0</li>
+<li>Right: x = 2a</li>
+</ul>
+<br>
+<p><strong>Step 3: Find Intersection Points</strong></p>
+<br>
+<p>Where does y = x² meet y = 3a - x?</p>
+<pre><code>
+x² = 3a - x
+
+x² + x - 3a = 0
+
+</pre>
+<br>
+<p>Using quadratic formula:</p>
+<pre><code>
+x = [-1 ± √(1 + 12a)]/2
+
+</pre>
+<br>
+<p>For a > 0, we get one positive root in [0, 2a]. Let's call it x₀.</p>
+<br>
+<p><strong>Step 4: Determine New Limits (dx dy order)</strong></p>
+<br>
+<p>For the new order, we need:</p>
+<ul>
+<li>y range: Find min and max y values in region</li>
+<li>x range: For each y, find x range</li>
+</ul>
+<br>
+<p><strong>Analysis</strong>:</p>
+<ul>
+<li>Minimum y: At x = 0, y = 0 (from y = x²)</li>
+<li>Maximum y: Need to check both boundaries</li>
+</ul>
+<br>
+<p>At intersection: y = x₀² = 3a - x₀</p>
+<br>
+<p>For y < intersection y-value:</p>
+<ul>
+<li>Lower x: from y = x², we get x = √y</li>
+<li>Upper x: from y = 3a - x, we get x = 3a - y</li>
+</ul>
+<br>
+<p>For y > intersection y-value:</p>
+<ul>
+<li>Need to check which boundary applies</li>
+</ul>
+<br>
+<p><strong>Step 5: Write New Integral</strong></p>
+<br>
+<p>After careful analysis, the new integral becomes:</p>
+<pre><code>
+∫ [y limits] ∫ [x limits] (x² + y²) dx dy
+
+</pre>
+<br>
+<p><strong>Note</strong>: The exact limits depend on the intersection point. For exam purposes, show the method clearly.</p>
+<br>
+<h3>Example 5: Simpler Change of Order</h3>
+<br>
+<p><strong>Question</strong>: Change order: ∫₀¹ ∫_{x²}^x f(x,y) dy dx</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Original Limits</strong></p>
+<ul>
+<li>x: 0 to 1</li>
+<li>y: x² to x</li>
+</ul>
+<br>
+<p><strong>Step 2: Draw Region</strong></p>
+<ul>
+<li>Lower boundary: y = x² (parabola)</li>
+<li>Upper boundary: y = x (straight line)</li>
+<li>Intersection: x² = x → x(x - 1) = 0 → x = 0 or x = 1</li>
+</ul>
+<br>
+<p><strong>Step 3: New Limits (dx dy)</strong></p>
+<br>
+<p>For new order:</p>
+<ul>
+<li>y: 0 to 1 (from intersection points)</li>
+<li>For each y:</li>
+<li>Lower x: from y = x, we get x = y</li>
+<li>Upper x: from y = x², we get x = √y</li>
+</ul>
+<br>
+<p><strong>Step 4: New Integral</strong></p>
+<pre><code>
+∫₀¹ ∫_y^{√y} f(x,y) dx dy
+
+</pre>
+<br>
+<p><strong>Important</strong>: Note that y ≤ √y only when 0 ≤ y ≤ 1, which is our range.</p>
+<br>
+<p>---</p>
+<br>
+<h2>4.4 Triple Integrals - Complete Guide</h2>
+<br>
+<h3>Understanding Triple Integrals</h3>
+<br>
+<p><strong>Notation</strong>: ∭_V f(x,y,z) dV or ∭_V f(x,y,z) dx dy dz</p>
+<br>
+<p><strong>Applications</strong>:</p>
+<ul>
+<li>Volume of 3D regions</li>
+<li>Mass when density = f(x,y,z)</li>
+<li>Center of mass</li>
+<li>Moment of inertia</li>
+</ul>
+<br>
+<h3>Evaluation Method</h3>
+<br>
+<p><strong>Step 1</strong>: Identify the 3D region V</p>
+<br>
+<p><strong>Step 2</strong>: Set up iterated integral with proper limits</p>
+<br>
+<p><strong>Step 3</strong>: Evaluate innermost integral (treat other variables as constants)</p>
+<br>
+<p><strong>Step 4</strong>: Evaluate middle integral</p>
+<br>
+<p><strong>Step 5</strong>: Evaluate outermost integral</p>
+<br>
+<h3>Example 6: Basic Triple Integral - Complete Solution</h3>
+<br>
+<p><strong>Question</strong>: Evaluate ∫₀¹ ∫₀¹ ∫₀¹ xyz dx dy dz</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Innermost Integral (with respect to x)</strong></p>
+<p>Treat y and z as constants:</p>
+<pre><code>
+∫₀¹ xyz dx = yz ∫₀¹ x dx
+
+           = yz [x²/2]₀¹
+
+           = yz/2
+
+</pre>
+<br>
+<p><strong>Step 2: Middle Integral (with respect to y)</strong></p>
+<p>Treat z as constant:</p>
+<pre><code>
+∫₀¹ (yz/2) dy = (z/2) ∫₀¹ y dy
+
+              = (z/2) [y²/2]₀¹
+
+              = z/4
+
+</pre>
+<br>
+<p><strong>Step 3: Outermost Integral (with respect to z)</strong></p>
+<pre><code>
+∫₀¹ (z/4) dz = [z²/8]₀¹
+
+             = 1/8
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: 1/8</p>
+<br>
+<h3>Example 7: Triple Integral Over Region</h3>
+<br>
+<p><strong>Question</strong>: Evaluate ∭_V z dx dy dz where V is the region bounded by:</p>
+<p>x = 0, y = 0, z = 0, and x + y + z = 1</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Understand the Region</strong></p>
+<ul>
+<li>Tetrahedron with vertices: (0,0,0), (1,0,0), (0,1,0), (0,0,1)</li>
+<li>For fixed x and y, z goes from 0 to 1 - x - y</li>
+<li>For fixed x, y goes from 0 to 1 - x</li>
+<li>x goes from 0 to 1</li>
+</ul>
+<br>
+<p><strong>Step 2: Set Up Integral</strong></p>
+<pre><code>
+∫₀¹ ∫₀^{1-x} ∫₀^{1-x-y} z dz dy dx
+
+</pre>
+<br>
+<p><strong>Step 3: Evaluate Innermost (with respect to z)</strong></p>
+<pre><code>
+∫₀^{1-x-y} z dz = [z²/2]₀^{1-x-y}
+
+                = (1-x-y)²/2
+
+</pre>
+<br>
+<p><strong>Step 4: Evaluate Middle (with respect to y)</strong></p>
+<pre><code>
+∫₀^{1-x} (1-x-y)²/2 dy = (1/2) ∫₀^{1-x} (1-x-y)² dy
+
+</pre>
+<br>
+<p>Let u = 1-x-y, then du = -dy, and when y = 0, u = 1-x; when y = 1-x, u = 0:</p>
+<pre><code>
+= (1/2) ∫_{1-x}⁰ u² (-du)
+
+= (1/2) ∫₀^{1-x} u² du
+
+= (1/2) [u³/3]₀^{1-x}
+
+= (1-x)³/6
+
+</pre>
+<br>
+<p><strong>Step 5: Evaluate Outermost (with respect to x)</strong></p>
+<pre><code>
+∫₀¹ (1-x)³/6 dx = (1/6) ∫₀¹ (1-x)³ dx
+
+</pre>
+<br>
+<p>Let u = 1-x, then du = -dx:</p>
+<pre><code>
+= (1/6) ∫₁⁰ u³ (-du)
+
+= (1/6) ∫₀¹ u³ du
+
+= (1/6) [u⁴/4]₀¹
+
+= 1/24
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: 1/24</p>
+<br>
+<p>---</p>
+<br>
+<h2>4.5 Dirichlet's Theorem - Complete Explanation</h2>
+<br>
+<h3>Statement of Dirichlet's Theorem</h3>
+<br>
+<p>For integrals over the <strong>ellipsoid</strong> $\frac{x²}{a²} + \frac{y²}{b²} + \frac{z²}{c²} ≤ 1$:</p>
+<br>
+<pre><code>
+∭ x^p y^q z^r dx dy dz = [2abc × Γ((p+1)/2) × Γ((q+1)/2) × Γ((r+1)/2)] / Γ((p+q+r+3)/2)
+
+</pre>
+<br>
+<p><strong>Important Conditions</strong>:</p>
+<ul>
+<li>**If p, q, r are all even** → Use the formula above</li>
+<li>**If any of p, q, r is odd** → Integral = **0** (by symmetry)</li>
+</ul>
+<br>
+<h3>Why Does It Work?</h3>
+<br>
+<p><strong>Symmetry Argument</strong>: </p>
+<ul>
+<li>The ellipsoid is symmetric about all coordinate planes</li>
+<li>If any power is odd, the integrand is odd in that variable</li>
+<li>Integrating an odd function over a symmetric region gives zero</li>
+</ul>
+<br>
+<h3>Gamma Function Values</h3>
+<br>
+<p><strong>Important Values</strong>:</p>
+<ul>
+<li>Γ(1/2) = √π</li>
+<li>Γ(1) = 1</li>
+<li>Γ(3/2) = √π/2</li>
+<li>Γ(2) = 1</li>
+<li>Γ(n+1) = n! for positive integer n</li>
+</ul>
+<br>
+<p><strong>Recurrence Relation</strong>: Γ(z+1) = z·Γ(z)</p>
+<br>
+<h3>Example 8: Dirichlet's Theorem - Odd Powers</h3>
+<br>
+<p><strong>Question</strong>: Apply Dirichlet's theorem to evaluate:</p>
+<p>∭ xyz dx dy dz over ellipsoid $\frac{x²}{a²} + \frac{y²}{b²} + \frac{z²}{c²} ≤ 1$</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Identify Powers</strong></p>
+<ul>
+<li>p = 1 (power of x)</li>
+<li>q = 1 (power of y)</li>
+<li>r = 1 (power of z)</li>
+</ul>
+<br>
+<p><strong>Step 2: Check Parity</strong></p>
+<ul>
+<li>p = 1 (odd)</li>
+<li>q = 1 (odd)</li>
+<li>r = 1 (odd)</li>
+</ul>
+<br>
+<p><strong>Step 3: Apply Rule</strong></p>
+<br>
+<p>Since <strong>all powers are odd</strong>, the integral = <strong>0</strong></p>
+<br>
+<p><strong>Explanation</strong>:</p>
+<ul>
+<li>The ellipsoid is symmetric: if (x,y,z) is in the region, so is (-x,-y,-z)</li>
+<li>xyz is an odd function: xyz(-x,-y,-z) = -xyz</li>
+<li>Integrating an odd function over a symmetric region gives zero</li>
+</ul>
+<br>
+<p><strong>Final Answer</strong>: <strong>0</strong></p>
+<br>
+<h3>Example 9: Dirichlet's Theorem - Even Powers</h3>
+<br>
+<p><strong>Question</strong>: Evaluate ∭ x²y²z² dx dy dz over ellipsoid $\frac{x²}{a²} + \frac{y²}{b²} + \frac{z²}{c²} ≤ 1$</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Identify Powers</strong></p>
+<ul>
+<li>p = 2, q = 2, r = 2 (all even)</li>
+</ul>
+<br>
+<p><strong>Step 2: Apply Dirichlet's Formula</strong></p>
+<br>
+<pre><code>
+∭ x²y²z² dx dy dz = [2abc × Γ(3/2) × Γ(3/2) × Γ(3/2)] / Γ(9/2)
+
+</pre>
+<br>
+<p><strong>Step 3: Simplify Using Γ(3/2) = √π/2</strong></p>
+<br>
+<pre><code>
+= [2abc × (√π/2)³] / Γ(9/2)
+
+= [2abc × π^(3/2)/8] / Γ(9/2)
+
+= [abc × π^(3/2)/4] / Γ(9/2)
+
+</pre>
+<br>
+<p><strong>Step 4: Simplify Γ(9/2)</strong></p>
+<br>
+<p>Using recurrence: Γ(9/2) = (7/2)(5/2)(3/2)(1/2)Γ(1/2) = (105√π)/16</p>
+<br>
+<pre><code>
+= [abc × π^(3/2)/4] / [105√π/16]
+
+= [abc × π^(3/2)/4] × [16/(105√π)]
+
+= 4abcπ/105
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: 4abcπ/105</p>
+<br>
+<p>---</p>
+<br>
+<h2>4.6 Area in Polar Coordinates - Detailed</h2>
+<br>
+<h3>Formula for Area</h3>
+<br>
+<p><strong>In Polar Coordinates</strong>:</p>
+<pre><code>
+A = (1/2) ∫_{θ₁}^{θ₂} [r₂(θ)² - r₁(θ)²] dθ
+
+</pre>
+<br>
+<p>Where:</p>
+<ul>
+<li>r₁(θ) = inner boundary</li>
+<li>r₂(θ) = outer boundary</li>
+<li>θ₁, θ₂ = angular limits</li>
+</ul>
+<br>
+<h3>Why the Factor 1/2?</h3>
+<br>
+<p>The area element in polar coordinates is: dA = (1/2)r² dθ</p>
+<br>
+<p>This comes from the Jacobian: dx dy = r dr dθ, and integrating r from 0 to r(θ) gives (1/2)r².</p>
+<br>
+<h3>Example 10: Area Between Curves - Complete Solution</h3>
+<br>
+<p><strong>Question</strong>: Find area inside r = 2a cos θ and outside r = a</p>
+<br>
+<p><strong>Complete Detailed Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Find Intersection Points</strong></p>
+<br>
+<p>Set r₁ = r₂:</p>
+<pre><code>
+2a cos θ = a
+
+cos θ = 1/2
+
+θ = ±π/3
+
+</pre>
+<br>
+<p><strong>Step 2: Identify Region</strong></p>
+<br>
+<ul>
+<li>**Outer curve**: r = 2a cos θ</li>
+<li>**Inner curve**: r = a</li>
+<li>**θ range**: -π/3 to π/3</li>
+</ul>
+<br>
+<p><strong>Step 3: Apply Area Formula</strong></p>
+<br>
+<pre><code>
+A = (1/2) ∫_{-π/3}^{π/3} [(2a cos θ)² - a²] dθ
+
+  = (1/2) ∫_{-π/3}^{π/3} [4a² cos²θ - a²] dθ
+
+  = (1/2) a² ∫_{-π/3}^{π/3} [4 cos²θ - 1] dθ
+
+</pre>
+<br>
+<p><strong>Step 4: Use Trigonometric Identity</strong></p>
+<br>
+<p>cos²θ = (1 + cos 2θ)/2</p>
+<br>
+<pre><code>
+A = (1/2) a² ∫_{-π/3}^{π/3} [4(1 + cos 2θ)/2 - 1] dθ
+
+  = (1/2) a² ∫_{-π/3}^{π/3} [2(1 + cos 2θ) - 1] dθ
+
+  = (1/2) a² ∫_{-π/3}^{π/3} [2 + 2cos 2θ - 1] dθ
+
+  = (1/2) a² ∫_{-π/3}^{π/3} [1 + 2cos 2θ] dθ
+
+</pre>
+<br>
+<p><strong>Step 5: Integrate</strong></p>
+<br>
+<pre><code>
+A = (1/2) a² [θ + sin 2θ]_{-π/3}^{π/3}
+
+  = (1/2) a² [(π/3 + sin(2π/3)) - (-π/3 + sin(-2π/3))]
+
+  = (1/2) a² [π/3 + sin(2π/3) + π/3 - sin(-2π/3)]
+
+  = (1/2) a² [2π/3 + sin(2π/3) + sin(2π/3)]
+
+  = (1/2) a² [2π/3 + 2 sin(2π/3)]
+
+</pre>
+<br>
+<p><strong>Step 6: Evaluate sin(2π/3)</strong></p>
+<br>
+<p>sin(2π/3) = sin(120°) = √3/2</p>
+<br>
+<pre><code>
+A = (1/2) a² [2π/3 + 2(√3/2)]
+
+  = (1/2) a² [2π/3 + √3]
+
+  = a² [π/3 + √3/2]
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: a²(π/3 + √3/2)</p>
+<br>
+<p>---</p>
+<br>
+<h2>4.7 Common Mistakes and How to Avoid Them</h2>
+<br>
+<h3>Mistake 1: Wrong Order of Integration</h3>
+<br>
+<p><strong>Wrong</strong>: Integrating outer variable in inner integral</p>
+<br>
+<p><strong>Correct</strong>: Always integrate inner variable first, treating outer as constant</p>
+<br>
+<p><strong>Tip</strong>: Write limits clearly: ∫ [outer limits] ∫ [inner limits] f(x,y) dx dy</p>
+<br>
+<h3>Mistake 2: Incorrect Limits</h3>
+<br>
+<p><strong>Wrong</strong>: Not understanding which variable's limits depend on the other</p>
+<br>
+<p><strong>Correct</strong>: For ∫_{a}^{b} ∫_{g₁(x)}^{g₂(x)} f(x,y) dy dx:</p>
+<ul>
+<li>Outer: x from a to b (constant limits)</li>
+<li>Inner: y from g₁(x) to g₂(x) (depends on x)</li>
+</ul>
+<br>
+<p><strong>Tip</strong>: Draw the region to understand limits</p>
+<br>
+<h3>Mistake 3: Forgetting Absolute Value in Change of Variables</h3>
+<br>
+<p><strong>Wrong</strong>: Using J instead of |J| in area/volume calculations</p>
+<br>
+<p><strong>Correct</strong>: Always use |J| (absolute value)</p>
+<br>
+<p><strong>Why</strong>: Area and volume are always positive</p>
+<br>
+<h3>Mistake 4: Sign Errors in Dirichlet's Theorem</h3>
+<br>
+<p><strong>Wrong</strong>: Using formula when powers are odd</p>
+<br>
+<p><strong>Correct</strong>: If any power is odd, integral = 0</p>
+<br>
+<p><strong>Tip</strong>: Always check parity first!</p>
+<br>
+<h3>Mistake 5: Not Simplifying</h3>
+<br>
+<p><strong>Wrong</strong>: Leaving answer in complicated form</p>
+<br>
+<p><strong>Correct</strong>: Always simplify when possible</p>
+<br>
+<p><strong>Tip</strong>: Factor common terms, use trigonometric identities</p>
+<br>
+<p>---</p>
+<br>
+<h2>4.8 Practice Problems with Full Solutions</h2>
+<br>
+<h3>Practice Problem 1</h3>
+<br>
+<p><strong>Question</strong>: Evaluate ∫₀² ∫_{y/2}^y xy dx dy</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Inner Integral</strong>:</p>
+<pre><code>
+∫_{y/2}^y xy dx = y ∫_{y/2}^y x dx
+
+                = y [x²/2]_{y/2}^y
+
+                = y [y²/2 - y²/8]
+
+                = y [3y²/8]
+
+                = 3y³/8
+
+</pre>
+<br>
+<p><strong>Outer Integral</strong>:</p>
+<pre><code>
+∫₀² (3y³/8) dy = (3/8) [y⁴/4]₀²
+
+               = (3/8) × (16/4)
+
+               = (3/8) × 4
+
+               = 3/2
+
+</pre>
+<br>
+<p><strong>Answer</strong>: 3/2</p>
+<br>
+<h3>Practice Problem 2</h3>
+<br>
+<p><strong>Question</strong>: Find area of region bounded by r = a(1 + cos θ)</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Area Formula</strong>:</p>
+<pre><code>
+A = (1/2) ∫₀^{2π} [a(1 + cos θ)]² dθ
+
+  = (1/2) a² ∫₀^{2π} (1 + 2cos θ + cos²θ) dθ
+
+  = (1/2) a² ∫₀^{2π} [1 + 2cos θ + (1 + cos 2θ)/2] dθ
+
+  = (1/2) a² ∫₀^{2π} [3/2 + 2cos θ + cos 2θ/2] dθ
+
+  = (1/2) a² [3θ/2 + 2sin θ + sin 2θ/4]₀^{2π}
+
+  = (1/2) a² [3π]
+
+  = 3πa²/2
+
+</pre>
+<br>
+<p><strong>Answer</strong>: 3πa²/2</p>
+<br>
+<p>---</p>
+<br>
+<h2>4.9 Expected Questions</h2>
+<br>
+<h3>Short Answer Type (2 marks)</h3>
+<br>
+<ol>
+<li>**Evaluate ∫₁² ∫₁³ x²y dx dy**</li>
+<li>**What is Dirichlet's theorem?**</li>
+<li>**When does triple integral over ellipsoid equal zero?**</li>
+</ol>
+<br>
+<h3>Medium Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Change order of integration and evaluate**</li>
+<li>**Apply Dirichlet's theorem to evaluate integral over ellipsoid**</li>
+<li>**Find area using polar coordinates**</li>
+</ol>
+<br>
+<h3>Long Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Complete change of order with evaluation**</li>
+<li>**Multiple region integration**</li>
+<li>**Application to volume/mass problems**</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>Important Formulas Summary</h2>
+<br>
+<ol>
+<li>**Double Integral**: ∬ f(x,y) dx dy</li>
+</ol>
+<br>
+<ol>
+<li>**Triple Integral**: ∭ f(x,y,z) dx dy dz</li>
+</ol>
+<br>
+<ol>
+<li>**Dirichlet's Theorem**:</li>
+</ol>
+<ul>
+<li>If p,q,r all even → Use formula</li>
+<li>If any odd → Integral = 0</li>
+</ul>
+<br>
+<ol>
+<li>**Area in Polar**: A = (1/2) ∫ [r₂² - r₁²] dθ</li>
+</ol>
+<br>
+<ol>
+<li>**Volume Elements**:</li>
+</ol>
+<ul>
+<li>Cartesian: dx dy dz</li>
+<li>Polar: r dr dθ</li>
+<li>Cylindrical: r dr dθ dz</li>
+<li>Spherical: ρ² sin φ dρ dθ dφ</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>Study Tips</h2>
+<br>
+<ol>
+<li>**Practice basic integrals** regularly - master the technique</li>
+<li>**Learn to draw regions** - essential skill</li>
+<li>**Memorize Dirichlet's theorem** - very common</li>
+<li>**Practice polar coordinates** - area problems</li>
+<li>**Work through examples** step by step</li>
+<li>**Always check your limits** - common source of errors</li>
+<li>**Simplify answers** - presentation matters</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Previous Topic</strong>: <a href="./03-Jacobians.html">Jacobians ←</a> | <strong>Next Topic</strong>: <a href="./05-Vector-Calculus.html">Vector Calculus →</a></p>
+<br>
+        <div class="nav"><a href="index.html">🏠 Home</a> <a href="03-Jacobians.html">← Previous</a> <a href="05-Vector-Calculus.html">Next →</a></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expected Questions - Engineering Mathematics 1</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h2 { color: #495057; margin: 30px 0 15px 0; }
+        h3 { color: #667eea; margin: 25px 0 10px 0; }
+        h4 { color: #6c757d; margin: 20px 0 10px 0; }
+        p { margin: 15px 0; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .formula-box {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .example-box {
+            background: #e7f3ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 5px;
+        }
+        .steps-box {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .nav {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .MathJax { font-size: 1.1em !important; }
+        strong { color: #495057; }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>8. Expected Questions - Based on Exam Pattern</h1>
+<br>
+<h2>📌 Overview</h2>
+<br>
+<p>This document contains <strong>all expected questions</strong> based on the pattern from previous 4 years of Engineering Mathematics 1 (BAS103) exam papers.</p>
+<br>
+<p><strong>Exam Pattern</strong>:</p>
+<ul>
+<li>**Total Marks**: 70</li>
+<li>**Time**: 3 Hours</li>
+<li>**Section A**: 7 questions (2 marks each) - Attempt all</li>
+<li>**Section B**: 5 questions (attempt any 3) - 7 marks each</li>
+<li>**Section C**: Long questions (attempt any 1 from each) - 7 marks each</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>SECTION A - Short Answer Questions (2 marks each)</h2>
+<br>
+<h3>Topic 1: Matrices</h3>
+<br>
+<p><strong>Q1. Find eigenvalues of</strong> $\begin{bmatrix} \cos\theta & -\sin\theta \\ -\sin\theta & -\cos\theta \end{bmatrix}$</p>
+<br>
+<p><strong>Expected Answer</strong>: </p>
+<ul>
+<li>Characteristic equation: λ² - 1 = 0</li>
+<li>Eigenvalues: **λ = 1, λ = -1**</li>
+</ul>
+<br>
+<p><strong>Q2. What is the relationship between eigenvalues and trace of a matrix?</strong></p>
+<ul>
+<li>**Answer**: Sum of eigenvalues = Trace of matrix</li>
+</ul>
+<br>
+<p><strong>Q3. Define eigenvector.</strong></p>
+<ul>
+<li>**Answer**: Non-zero vector v such that Av = λv for some eigenvalue λ</li>
+</ul>
+<br>
+<p><strong>Q4. When does a system of linear equations have unique solution?</strong></p>
+<ul>
+<li>**Answer**: When rank(A) = rank([A|b]) = number of variables</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 2: Partial Derivatives</h3>
+<br>
+<p><strong>Q5. If u = $\frac{x² + y²}{x + y}$, find $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y}$</strong></p>
+<br>
+<p><strong>Expected Answer</strong>:</p>
+<ul>
+<li>u is homogeneous of degree 1</li>
+<li>By Euler's theorem: $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = u = \frac{x² + y²}{x + y}$</li>
+</ul>
+<br>
+<p><strong>Q6. What is the difference between total and partial derivatives?</strong></p>
+<ul>
+<li>**Answer**:</li>
+<li>Partial: Only one variable changes, others constant</li>
+<li>Total: All variables can change, considers dependencies</li>
+</ul>
+<br>
+<p><strong>Q7. If u = f(x,y) is homogeneous of degree n, what is $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y}$?</strong></p>
+<ul>
+<li>**Answer**: nu (by Euler's theorem)</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 3: Jacobians</h3>
+<br>
+<p><strong>Q8. What are applications of Jacobians?</strong></p>
+<ul>
+<li>**Answer**:</li>
+</ul>
+<ol>
+<li>Change of variables in integration</li>
+<li>Functional dependence</li>
+<li>Area/volume transformation</li>
+<li>Solving systems of equations</li>
+</ol>
+<br>
+<p><strong>Q9. Find ∂(x,y)/∂(r,θ) for polar coordinates.</strong></p>
+<ul>
+<li>**Answer**: r</li>
+</ul>
+<br>
+<p><strong>Q10. If Jacobian = 0, what does it mean?</strong></p>
+<ul>
+<li>**Answer**: Functions are functionally dependent</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 4: Multiple Integrals</h3>
+<br>
+<p><strong>Q11. Evaluate</strong> $\int_1^2 \int_1^3 x²y² \, dx \, dy$</p>
+<br>
+<p><strong>Expected Answer</strong>:</p>
+<ul>
+<li>Inner: $\int_1^3 x²y² dx = y²[26/3]$</li>
+<li>Outer: $\int_1^2 (26y²/3) dy = 182/9$</li>
+<li>**Answer: 182/9**</li>
+</ul>
+<br>
+<p><strong>Q12. What is Dirichlet's theorem?</strong></p>
+<ul>
+<li>**Answer**: Formula for evaluating integrals over ellipsoid. If p, q, r all even → use formula; if any odd → integral = 0</li>
+</ul>
+<br>
+<p><strong>Q13. When does triple integral over ellipsoid equal zero?</strong></p>
+<ul>
+<li>**Answer**: When any of the powers (p, q, r) is odd</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 5: Vector Calculus</h3>
+<br>
+<p><strong>Q14. Prove that curl r⃗ = 0, where r⃗ = xî + yĵ + zk̂</strong></p>
+<br>
+<p><strong>Expected Answer</strong>:</p>
+<ul>
+<li>curl r⃗ = |î ĵ k̂; ∂/∂x ∂/∂y ∂/∂z; x y z|</li>
+<li>= î(0-0) - ĵ(0-0) + k̂(0-0) = **0**</li>
+</ul>
+<br>
+<p><strong>Q15. State Stokes' theorem.</strong></p>
+<ul>
+<li>**Answer**: $\oint_C \vec{F} \cdot d\vec{r} = \iint_S (\nabla \times \vec{F}) \cdot \hat{n} \, dS$</li>
+</ul>
+<br>
+<p><strong>Q16. State Liouville's theorem.</strong></p>
+<ul>
+<li>**Answer**: If f(z) is entire and bounded, then f(z) is constant</li>
+</ul>
+<br>
+<p><strong>Q17. What is divergence?</strong></p>
+<ul>
+<li>**Answer**: Measure of how vector field spreads out: div F⃗ = ∂Fₓ/∂x + ∂Fᵧ/∂y + ∂Fᵢ/∂z</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>SECTION B - Medium Answer Questions (7 marks each, attempt any 3)</h2>
+<br>
+<h3>Topic 1: Matrices</h3>
+<br>
+<p><strong>Q1. Find eigenvalues and eigenvectors of</strong></p>
+<p>A = $\begin{bmatrix} 2 & -1 & 1 \\ -1 & 2 & -1 \\ 1 & -1 & 2 \end{bmatrix}$</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Characteristic equation: |A - λI| = 0</li>
+<li>Expand determinant: -λ³ + 6λ² - 9λ + 4 = 0</li>
+<li>Factor: (λ - 1)²(λ - 4) = 0</li>
+<li>Eigenvalues: λ = 1 (repeated), λ = 4</li>
+<li>For each eigenvalue, solve (A - λI)v = 0 to find eigenvectors</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q2. Find matrices P and Q such that PAQ is in normal form, where</strong></p>
+<p>A = $\begin{bmatrix} 1 & 3 & 6 & -1 \\ 1 & 4 & 5 & 1 \\ 1 & 5 & 4 & 3 \end{bmatrix}$</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Find rank using row operations</li>
+<li>Use elementary row operations to get identity</li>
+<li>Use elementary column operations</li>
+<li>Keep track of operations to form P and Q</li>
+<li>Result: PAQ = $\begin{bmatrix} I_2 & 0 \\ 0 & 0 \end{bmatrix}$ (rank = 2)</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q3. Discuss for all values of k for the system:</strong></p>
+<p>x + y + 4z = 6</p>
+<p>x + 2y - 2z = 6  </p>
+<p>kx + y + z = 6</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Write augmented matrix</li>
+<li>Use row operations</li>
+<li>Analyze:</li>
+</ol>
+<ul>
+<li>**k ≠ 1**: Unique solution (rank = 3)</li>
+<li>**k = 1**: Infinite solutions (rank = 2 < 3)</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 2: Partial Derivatives</h3>
+<br>
+<p><strong>Q4. Find the nth derivative of</strong> $\tan^{-1}\left(\frac{x}{a}\right)$</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Find first few derivatives</li>
+<li>Identify pattern</li>
+<li>General formula: $(-1)^{n-1}(n-1)! \cdot \frac{\sin(n\theta)}{a^n \sin^n(\theta)}$</li>
+</ol>
+<p>   where θ = tan⁻¹(x/a)</p>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q5. If u = f(r) where r² = x² + y², prove that:</strong></p>
+<p>$\frac{\partial² u}{\partial x²} + \frac{\partial² u}{\partial y²} = f''(r) + \frac{1}{r}f'(r)$</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Find ∂r/∂x = x/r, ∂r/∂y = y/r</li>
+<li>Find ∂u/∂x = f'(r)(x/r)</li>
+<li>Find ∂²u/∂x²</li>
+<li>Find ∂²u/∂y² similarly</li>
+<li>Add both and simplify</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 3: Jacobians</h3>
+<br>
+<p><strong>Q6. If u = xyz, v = x² + y² + z², w = x + y + z, find</strong> $\frac{\partial(x,y,z)}{\partial(u,v,w)}$</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Find ∂(u,v,w)/∂(x,y,z) first</li>
+<li>Calculate the 3×3 determinant</li>
+<li>Take inverse: ∂(x,y,z)/∂(u,v,w) = 1/[∂(u,v,w)/∂(x,y,z)]</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 4: Multiple Integrals</h3>
+<br>
+<p><strong>Q7. Change the order of integration and evaluate:</strong></p>
+<p>$\int_0^{2a} \int_{x²}^{3a-x} (x² + y²) \, dy \, dx$</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Draw the region</li>
+<li>Find intersection: x² = 3a - x</li>
+<li>Split region if needed</li>
+<li>Write new limits</li>
+<li>Evaluate in new order</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q8. Apply Dirichlet's theorem to evaluate:</strong></p>
+<p>$\iiint xyz \, dx \, dy \, dz$ over ellipsoid $\frac{x²}{a²} + \frac{y²}{b²} + \frac{z²}{c²} \leq 1$</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Identify p = 1, q = 1, r = 1 (all odd)</li>
+<li>Since any power is odd, integral = **0**</li>
+<li>Reason: Symmetry + odd function</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 5: Vector Calculus</h3>
+<br>
+<p><strong>Q9. Show that div(grad rⁿ) = n(n+1)rⁿ⁻²</strong></p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Find grad rⁿ = n rⁿ⁻² r⃗</li>
+<li>Find div(grad rⁿ) = n div(rⁿ⁻² r⃗)</li>
+<li>Calculate div(rⁿ⁻² r⃗) = (n+1)rⁿ⁻²</li>
+<li>Result: n(n+1)rⁿ⁻²</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q10. Show that f(r)r⃗ is irrotational</strong></p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>curl[f(r)r⃗] = f(r)curl(r⃗) + grad f(r) × r⃗</li>
+<li>curl(r⃗) = 0</li>
+<li>grad f(r) × r⃗ = (f'(r)/r)(r⃗ × r⃗) = 0</li>
+<li>Therefore curl = 0 → irrotational</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>SECTION C - Long Answer Questions (7 marks each, attempt any 1 from each)</h2>
+<br>
+<h3>Topic 1: Matrices</h3>
+<br>
+<p><strong>Q1. Find eigenvalues and eigenvectors of</strong></p>
+<p>A = $\begin{bmatrix} 2 & -1 & 1 \\ -1 & 2 & -1 \\ 1 & -1 & 2 \end{bmatrix}$</p>
+<br>
+<p><strong>Complete solution with all steps</strong> (similar to Section B Q1, but more detailed)</p>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q2. Discuss for all values of k for the system:</strong></p>
+<p>x + y + 4z = 6</p>
+<p>x + 2y - 2z = 6</p>
+<p>kx + y + z = 6</p>
+<br>
+<p><strong>Complete analysis</strong> (similar to Section B Q3, but more detailed)</p>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 2: Partial Derivatives & Curve Tracing</h3>
+<br>
+<p><strong>Q3. Trace the curve</strong> y²(a + x) = x²(3a - x)</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Check symmetry (symmetric about x-axis)</li>
+<li>Check origin (passes through)</li>
+<li>Find intercepts (x = 0, x = 3a)</li>
+<li>Find asymptotes (x = -a is vertical asymptote)</li>
+<li>Determine region of existence</li>
+<li>Plot the curve</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q4. If u = f(r) where r² = x² + y², prove that:</strong></p>
+<p>$\frac{\partial² u}{\partial x²} + \frac{\partial² u}{\partial y²} = f''(r) + \frac{1}{r}f'(r)$</p>
+<br>
+<p><strong>Complete proof</strong> (similar to Section B Q5, but more detailed)</p>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 3: Jacobians & Optimization</h3>
+<br>
+<p><strong>Q5. If u = xyz, v = x² + y² + z², w = x + y + z, find</strong> $\frac{\partial(x,y,z)}{\partial(u,v,w)}$</p>
+<br>
+<p><strong>Complete solution</strong> (similar to Section B Q6)</p>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q6. Find maxima and minima of</strong> f(x,y) = sin x + sin y + sin(x + y)</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Find critical points: ∂f/∂x = 0, ∂f/∂y = 0</li>
+<li>Solve: cos x + cos(x+y) = 0, cos y + cos(x+y) = 0</li>
+<li>Get x = y, then solve for x</li>
+<li>Find second derivatives: r, s, t</li>
+<li>Apply test at each critical point</li>
+<li>Classify as max/min/saddle</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 4: Multiple Integrals</h3>
+<br>
+<p><strong>Q7. Find area inside r = 2a cos θ and outside r = a</strong></p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Find intersection: 2a cos θ = a → θ = ±π/3</li>
+<li>Area = (1/2)∫_{-π/3}^{π/3}[(2a cos θ)² - a²] dθ</li>
+<li>Simplify: (1/2)a²∫[4cos²θ - 1] dθ</li>
+<li>Use cos²θ = (1+cos2θ)/2</li>
+<li>Integrate: a²(π/3 + √3/2)</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q8. Change order of integration and evaluate:</strong></p>
+<p>$\int_0^{2a} \int_{x²}^{3a-x} (x² + y²) \, dy \, dx$</p>
+<br>
+<p><strong>Complete solution</strong> (similar to Section B Q7)</p>
+<br>
+<p>---</p>
+<br>
+<h3>Topic 5: Vector Calculus</h3>
+<br>
+<p><strong>Q9. Show that div(grad rⁿ) = n(n+1)rⁿ⁻²</strong></p>
+<br>
+<p><strong>Complete proof</strong> (similar to Section B Q9)</p>
+<br>
+<p>---</p>
+<br>
+<p><strong>Q10. Verify Stokes' theorem for:</strong></p>
+<p>F⃗ = (x² + y²)î - 2xyĵ</p>
+<p>over rectangle: x = 0, x = a, y = 0, y = b</p>
+<br>
+<p><strong>Expected Solution</strong>:</p>
+<ol>
+<li>Calculate curl F⃗ = -4y k̂</li>
+<li>Evaluate surface integral: ∬(curl F⃗)·n̂ dS = -2ab²</li>
+<li>Evaluate line integral around boundary:</li>
+</ol>
+<ul>
+<li>Path 1: (0,0) to (a,0)</li>
+<li>Path 2: (a,0) to (a,b)</li>
+<li>Path 3: (a,b) to (0,b)</li>
+<li>Path 4: (0,b) to (0,0)</li>
+</ul>
+<ol>
+<li>Sum = -2ab²</li>
+<li>Both sides equal → Verified!</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>Study Strategy</h2>
+<br>
+<h3>Week Before Exam</h3>
+<br>
+<ol>
+<li>**Day 1-2**: Revise all formulas</li>
+<li>**Day 3-4**: Solve Section A type questions (quick practice)</li>
+<li>**Day 5-6**: Solve Section B type questions (medium practice)</li>
+<li>**Day 7**: Solve Section C type questions (complete solutions)</li>
+</ol>
+<br>
+<h3>During Exam</h3>
+<br>
+<ol>
+<li>**Read all questions first** - plan your time</li>
+<li>**Start with Section A** - quick marks</li>
+<li>**Choose Section B questions** you're most confident about</li>
+<li>**Choose Section C questions** carefully</li>
+<li>**Show all steps** - partial credit is important</li>
+<li>**Check your work** if time permits</li>
+</ol>
+<br>
+<h3>Important Reminders</h3>
+<br>
+<ul>
+<li>✅ **Show all steps** - even if final answer is wrong, you get partial credit</li>
+<li>✅ **Write clearly** - presentation matters</li>
+<li>✅ **Use proper notation** - mathematical symbols correctly</li>
+<li>✅ **Check units** if applicable</li>
+<li>✅ **Don't leave blanks** - attempt everything</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>Formula Quick Reference</h2>
+<br>
+<h3>Matrices</h3>
+<ul>
+<li>Eigenvalues: |A - λI| = 0</li>
+<li>Sum of eigenvalues = Trace</li>
+<li>Product of eigenvalues = Determinant</li>
+</ul>
+<br>
+<h3>Partial Derivatives</h3>
+<ul>
+<li>Euler's: $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = nu$ (if homogeneous degree n)</li>
+</ul>
+<br>
+<h3>Jacobians</h3>
+<ul>
+<li>Polar: ∂(x,y)/∂(r,θ) = r</li>
+<li>Inverse: ∂(x,y)/∂(u,v) = 1/[∂(u,v)/∂(x,y)]</li>
+</ul>
+<br>
+<h3>Multiple Integrals</h3>
+<ul>
+<li>Dirichlet: If p,q,r all even → use formula; any odd → 0</li>
+<li>Polar area: A = (1/2)∫[r₂² - r₁²]dθ</li>
+</ul>
+<br>
+<h3>Vector Calculus</h3>
+<ul>
+<li>grad φ = ∇φ</li>
+<li>div F⃗ = ∇·F⃗</li>
+<li>curl F⃗ = ∇ × F⃗</li>
+<li>curl r⃗ = 0</li>
+<li>div(grad rⁿ) = n(n+1)rⁿ⁻²</li>
+</ul>
+<br>
+<h3>Maxima/Minima</h3>
+<ul>
+<li>Critical: ∂f/∂x = 0, ∂f/∂y = 0</li>
+<li>Test: rt - s² > 0, r < 0 → Max; r > 0 → Min</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<p><strong>Good Luck with Your Exam! 🎯</strong></p>
+<br>
+<p>Remember: Understanding concepts > Memorizing. You've got this! 💪</p>
+<br>
+<p>---</p>
+<br>
+<p><strong>Back to</strong>: <a href="./README.html">Main Guide →</a></p>
+<br>
+<br>
+        <div class="nav"><a href="index.html">🏠 Home</a> <a href="07-Maxima-Minima.html">← Previous</a></div>
+    </div>
+</body>
+</html>

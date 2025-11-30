@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxima & Minima - Engineering Mathematics 1</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h2 { color: #495057; margin: 30px 0 15px 0; }
+        h3 { color: #667eea; margin: 25px 0 10px 0; }
+        h4 { color: #6c757d; margin: 20px 0 10px 0; }
+        p { margin: 15px 0; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .formula-box {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .example-box {
+            background: #e7f3ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 5px;
+        }
+        .steps-box {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .nav {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .MathJax { font-size: 1.1em !important; }
+        strong { color: #495057; }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>7. Maxima & Minima - Complete Guide</h1>
+<br>
+<h2>📌 Table of Contents</h2>
+<ul>
+<li>[7.1 Finding Critical Points](#71-finding-critical-points)</li>
+<li>[7.2 Second Derivative Test](#72-second-derivative-test)</li>
+<li>[7.3 Constrained Optimization](#73-constrained-optimization)</li>
+<li>[7.4 Lagrange Multipliers](#74-lagrange-multipliers)</li>
+<li>[Expected Questions](#expected-questions)</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>7.1 Finding Critical Points</h2>
+<br>
+<h3>Simple Explanation</h3>
+<br>
+<p><strong>Critical points</strong> are where a function might have:</p>
+<ul>
+<li>**Maximum** (highest point)</li>
+<li>**Minimum** (lowest point)</li>
+<li>**Saddle point** (neither max nor min)</li>
+</ul>
+<br>
+<h3>How to Find Critical Points</h3>
+<br>
+<p>For a function f(x,y):</p>
+<br>
+<p><strong>Step 1</strong>: Find partial derivatives</p>
+<pre><code>
+∂f/∂x = 0
+
+∂f/∂y = 0
+
+</pre>
+<br>
+<p><strong>Step 2</strong>: Solve the system to find (x, y) values</p>
+<br>
+<p><strong>Step 3</strong>: These are the critical points</p>
+<br>
+<h3>Example 1: Finding Critical Points</h3>
+<br>
+<p><strong>Question</strong>: Find critical points of f(x,y) = x² + y² - 2x - 4y + 5</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p>Step 1: Find partial derivatives</p>
+<pre><code>
+∂f/∂x = 2x - 2 = 0  →  x = 1
+
+∂f/∂y = 2y - 4 = 0  →  y = 2
+
+</pre>
+<br>
+<p>Step 2: Critical point</p>
+<p><strong>(1, 2)</strong> is the only critical point</p>
+<br>
+<p>Step 3: Check what type (we'll learn this next)</p>
+<p>This turns out to be a <strong>minimum</strong> point.</p>
+<br>
+<p>---</p>
+<br>
+<h2>7.2 Second Derivative Test</h2>
+<br>
+<h3>The Test</h3>
+<br>
+<p>For a critical point (a, b), calculate:</p>
+<br>
+<pre><code>
+r = ∂²f/∂x² at (a,b)
+
+s = ∂²f/∂x∂y at (a,b)
+
+t = ∂²f/∂y² at (a,b)
+
+</pre>
+<br>
+<p>Then check:</p>
+<br>
+<p>| Condition | Result |</p>
+<p>|-----------|--------|</p>
+<p>| rt - s² > 0 and r < 0 | <strong>Maximum</strong> |</p>
+<p>| rt - s² > 0 and r > 0 | <strong>Minimum</strong> |</p>
+<p>| rt - s² < 0 | <strong>Saddle Point</strong> |</p>
+<p>| rt - s² = 0 | <strong>Test Fails</strong> (use other methods) |</p>
+<br>
+<h3>Simple Memory Trick</h3>
+<br>
+<ul>
+<li>**rt - s² > 0**: "Definite" (either max or min)</li>
+<li>r < 0 → Maximum (think: negative = going down)</li>
+<li>r > 0 → Minimum (think: positive = going up)</li>
+<li>**rt - s² < 0**: Saddle point (like a horse saddle)</li>
+</ul>
+<br>
+<h3>Example 2: Complete Solution (From Exam Paper)</h3>
+<br>
+<p><strong>Question</strong>: Find maxima and minima of f(x,y) = sin x + sin y + sin(x + y)</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Find critical points</strong></p>
+<pre><code>
+∂f/∂x = cos x + cos(x + y) = 0  ...(1)
+
+∂f/∂y = cos y + cos(x + y) = 0  ...(2)
+
+</pre>
+<br>
+<p>From (1) and (2):</p>
+<pre><code>
+cos x = cos y
+
+</pre>
+<br>
+<p>This gives: <strong>x = y</strong> or <strong>x = -y</strong></p>
+<br>
+<p><strong>Case 1: x = y</strong></p>
+<p>From (1): cos x + cos(2x) = 0</p>
+<p>Using identity: cos(2x) = 2cos²x - 1</p>
+<pre><code>
+cos x + 2cos²x - 1 = 0
+
+2cos²x + cos x - 1 = 0
+
+(2cos x - 1)(cos x + 1) = 0
+
+</pre>
+<br>
+<p>So: cos x = 1/2 or cos x = -1</p>
+<ul>
+<li>cos x = 1/2 → x = ±π/3 + 2nπ</li>
+<li>cos x = -1 → x = π + 2nπ</li>
+</ul>
+<br>
+<p><strong>Case 2: x = -y</strong></p>
+<p>Similar analysis...</p>
+<br>
+<p><strong>Step 2: Find second derivatives</strong></p>
+<pre><code>
+r = ∂²f/∂x² = -sin x - sin(x + y)
+
+s = ∂²f/∂x∂y = -sin(x + y)
+
+t = ∂²f/∂y² = -sin y - sin(x + y)
+
+</pre>
+<br>
+<p><strong>Step 3: Apply test at each critical point</strong></p>
+<br>
+<p>For example, at x = y = π/3:</p>
+<pre><code>
+r = -sin(π/3) - sin(2π/3) = -√3/2 - √3/2 = -√3
+
+s = -sin(2π/3) = -√3/2
+
+t = -sin(π/3) - sin(2π/3) = -√3
+
+
+
+rt - s² = (-√3)(-√3) - (-√3/2)² = 3 - 3/4 = 9/4 &gt; 0
+
+r &lt; 0
+
+</pre>
+<br>
+<p><strong>Result</strong>: <strong>Maximum</strong> at (π/3, π/3)</p>
+<br>
+<p>Continue for other critical points...</p>
+<br>
+<p>---</p>
+<br>
+<h2>7.3 Constrained Optimization</h2>
+<br>
+<h3>Simple Explanation</h3>
+<br>
+<p>Sometimes you need to find max/min of a function <strong>subject to a constraint</strong>.</p>
+<br>
+<p><strong>Example</strong>: </p>
+<ul>
+<li>Maximize volume of a box</li>
+<li>Subject to: surface area is fixed</li>
+</ul>
+<br>
+<h3>Method: Lagrange Multipliers</h3>
+<br>
+<p>This is the standard method for constrained optimization.</p>
+<br>
+<p>---</p>
+<br>
+<h2>7.4 Lagrange Multipliers</h2>
+<br>
+<h3>The Method</h3>
+<br>
+<p>To find max/min of f(x,y,z) subject to g(x,y,z) = 0:</p>
+<br>
+<p><strong>Step 1</strong>: Form the function</p>
+<pre><code>
+L(x,y,z,λ) = f(x,y,z) - λ[g(x,y,z)]
+
+</pre>
+<br>
+<p><strong>Step 2</strong>: Set all partial derivatives = 0</p>
+<pre><code>
+∂L/∂x = 0
+
+∂L/∂y = 0
+
+∂L/∂z = 0
+
+∂L/∂λ = 0  (this gives g = 0, the constraint)
+
+</pre>
+<br>
+<p><strong>Step 3</strong>: Solve the system</p>
+<br>
+<p><strong>Step 4</strong>: Check which gives max/min</p>
+<br>
+<h3>Example 3: Optimization Problem (From Exam Paper)</h3>
+<br>
+<p><strong>Question</strong>: Find the volume of the largest rectangular parallelepiped that can be inscribed in the ellipsoid:</p>
+<p>$\frac{x²}{a²} + \frac{y²}{b²} + \frac{z²}{c²} = 1$</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Set up the problem</strong></p>
+<br>
+<p>A rectangular parallelepiped with one vertex at (x, y, z) in first octant has:</p>
+<ul>
+<li>Dimensions: 2x, 2y, 2z</li>
+<li>Volume: V = (2x)(2y)(2z) = 8xyz</li>
+</ul>
+<br>
+<p>We want to <strong>maximize V = 8xyz</strong></p>
+<br>
+<p>Subject to constraint: $\frac{x²}{a²} + \frac{y²}{b²} + \frac{z²}{c²} = 1$</p>
+<br>
+<p><strong>Step 2: Use Lagrange Multipliers</strong></p>
+<br>
+<p>Form:</p>
+<pre><code>
+L = 8xyz - λ(x²/a² + y²/b² + z²/c² - 1)
+
+</pre>
+<br>
+<p><strong>Step 3: Find partial derivatives</strong></p>
+<pre><code>
+∂L/∂x = 8yz - 2λx/a² = 0  ...(1)
+
+∂L/∂y = 8xz - 2λy/b² = 0  ...(2)
+
+∂L/∂z = 8xy - 2λz/c² = 0  ...(3)
+
+∂L/∂λ = -(x²/a² + y²/b² + z²/c² - 1) = 0  ...(4)
+
+</pre>
+<br>
+<p><strong>Step 4: Solve the system</strong></p>
+<br>
+<p>From (1): λ = 4a²yz/x</p>
+<p>From (2): λ = 4b²xz/y</p>
+<p>From (3): λ = 4c²xy/z</p>
+<br>
+<p>Equating:</p>
+<pre><code>
+4a²yz/x = 4b²xz/y
+
+a²y² = b²x²
+
+y = (b/a)x
+
+</pre>
+<br>
+<p>Similarly:</p>
+<pre><code>
+4a²yz/x = 4c²xy/z
+
+a²z² = c²x²
+
+z = (c/a)x
+
+</pre>
+<br>
+<p><strong>Step 5: Use constraint</strong></p>
+<br>
+<p>Substitute into (4):</p>
+<pre><code>
+x²/a² + (b²x²/a²)/b² + (c²x²/a²)/c² = 1
+
+x²/a² + x²/a² + x²/a² = 1
+
+3x²/a² = 1
+
+x = a/√3
+
+</pre>
+<br>
+<p>Therefore:</p>
+<pre><code>
+y = b/√3
+
+z = c/√3
+
+</pre>
+<br>
+<p><strong>Step 6: Maximum Volume</strong></p>
+<pre><code>
+V_max = 8 × (a/√3) × (b/√3) × (c/√3)
+
+      = 8abc/(3√3)
+
+</pre>
+<br>
+<p><strong>Answer</strong>: Maximum volume = $\frac{8abc}{3\sqrt{3}}$</p>
+<br>
+<p>---</p>
+<br>
+<h2>Expected Questions</h2>
+<br>
+<h3>Short Answer Type (2 marks)</h3>
+<br>
+<ol>
+<li>**What is a critical point?**</li>
+</ol>
+<ul>
+<li>Point where partial derivatives are zero</li>
+</ul>
+<br>
+<ol>
+<li>**State second derivative test**</li>
+</ol>
+<ul>
+<li>Conditions for max/min/saddle</li>
+</ul>
+<br>
+<ol>
+<li>**What is Lagrange multiplier method?**</li>
+</ol>
+<ul>
+<li>Method for constrained optimization</li>
+</ul>
+<br>
+<h3>Medium Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Find maxima and minima of f(x,y) = sin x + sin y + sin(x+y)**</li>
+</ol>
+<ul>
+<li>Find critical points</li>
+<li>Apply second derivative test</li>
+</ul>
+<br>
+<ol>
+<li>**Find critical points and classify them**</li>
+</ol>
+<ul>
+<li>Calculate derivatives</li>
+<li>Use test</li>
+</ul>
+<br>
+<ol>
+<li>**Optimization problem with constraint**</li>
+</ol>
+<ul>
+<li>Set up Lagrange function</li>
+<li>Solve system</li>
+</ul>
+<br>
+<h3>Long Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Complete optimization problem**</li>
+</ol>
+<ul>
+<li>Largest/smallest volume/area</li>
+<li>Using Lagrange multipliers</li>
+</ul>
+<br>
+<ol>
+<li>**Multiple critical points analysis**</li>
+</ol>
+<ul>
+<li>Find all points</li>
+<li>Classify each</li>
+</ul>
+<br>
+<ol>
+<li>**Application problems**</li>
+</ol>
+<ul>
+<li>Real-world optimization</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>Important Formulas</h2>
+<br>
+<ol>
+<li>**Critical Points**:</li>
+<pre><code>
+   ∂f/∂x = 0, ∂f/∂y = 0
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**Second Derivative Test**:</li>
+<pre><code>
+   r = ∂²f/∂x²
+
+   s = ∂²f/∂x∂y
+
+   t = ∂²f/∂y²
+
+   
+
+   rt - s² &gt; 0, r &lt; 0 → Maximum
+
+   rt - s² &gt; 0, r &gt; 0 → Minimum
+
+   rt - s² &lt; 0 → Saddle Point
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**Lagrange Multipliers**:</li>
+<pre><code>
+   L = f - λg
+
+   ∂L/∂x = 0, ∂L/∂y = 0, ∂L/∂z = 0, ∂L/∂λ = 0
+
+</pre>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>7.5 Common Mistakes and How to Avoid Them</h2>
+<br>
+<h3>Mistake 1: Not Finding All Critical Points</h3>
+<br>
+<p><strong>Wrong</strong>: Missing some solutions when solving ∂f/∂x = 0, ∂f/∂y = 0</p>
+<br>
+<p><strong>Correct</strong>: Solve systematically, check all cases</p>
+<br>
+<p><strong>Tip</strong>: Factor equations completely</p>
+<br>
+<h3>Mistake 2: Wrong Second Derivative Test</h3>
+<br>
+<p><strong>Wrong</strong>: Confusing the conditions (rt - s² > 0, r < 0 vs r > 0)</p>
+<br>
+<p><strong>Correct</strong>: </p>
+<ul>
+<li>rt - s² > 0, r < 0 → Maximum</li>
+<li>rt - s² > 0, r > 0 → Minimum</li>
+<li>rt - s² < 0 → Saddle point</li>
+</ul>
+<br>
+<p><strong>Tip</strong>: Remember: negative r = maximum (going down), positive r = minimum (going up)</p>
+<br>
+<h3>Mistake 3: Sign Errors in Lagrange Multipliers</h3>
+<br>
+<p><strong>Wrong</strong>: Getting sign wrong in L = f - λg</p>
+<br>
+<p><strong>Correct</strong>: L = f - λg (standard form)</p>
+<br>
+<p><strong>Tip</strong>: The constraint should be g = 0</p>
+<br>
+<h3>Mistake 4: Not Checking All Solutions</h3>
+<br>
+<p><strong>Wrong</strong>: Only finding one solution from Lagrange system</p>
+<br>
+<p><strong>Correct</strong>: Find all solutions, check which gives max/min</p>
+<br>
+<p><strong>Tip</strong>: Substitute back to verify</p>
+<br>
+<h3>Mistake 5: Forgetting to Use Constraint</h3>
+<br>
+<p><strong>Wrong</strong>: Not using the constraint equation</p>
+<br>
+<p><strong>Correct</strong>: Always use ∂L/∂λ = 0 to get constraint</p>
+<br>
+<p><strong>Tip</strong>: The constraint is essential!</p>
+<br>
+<p>---</p>
+<br>
+<h2>7.6 Practice Problems with Full Solutions</h2>
+<br>
+<h3>Practice Problem 1</h3>
+<br>
+<p><strong>Question</strong>: Find critical points of f(x,y) = x³ + y³ - 3xy</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>First Derivatives</strong>:</p>
+<pre><code>
+∂f/∂x = 3x² - 3y = 0  →  x² = y
+
+∂f/∂y = 3y² - 3x = 0  →  y² = x
+
+</pre>
+<br>
+<p><strong>Substitute</strong>: x = y² into x² = y:</p>
+<pre><code>
+(y²)² = y
+
+y⁴ = y
+
+y(y³ - 1) = 0
+
+y = 0 or y = 1
+
+</pre>
+<br>
+<p><strong>Critical Points</strong>:</p>
+<ul>
+<li>y = 0 → x = 0: (0, 0)</li>
+<li>y = 1 → x = 1: (1, 1)</li>
+</ul>
+<br>
+<p><strong>Second Derivatives</strong>:</p>
+<pre><code>
+r = ∂²f/∂x² = 6x
+
+s = ∂²f/∂x∂y = -3
+
+t = ∂²f/∂y² = 6y
+
+</pre>
+<br>
+<p><strong>At (0,0)</strong>: r=0, s=-3, t=0 → rt - s² = 0 - 9 = -9 < 0 → Saddle point</p>
+<br>
+<p><strong>At (1,1)</strong>: r=6, s=-3, t=6 → rt - s² = 36 - 9 = 27 > 0, r > 0 → Minimum</p>
+<br>
+<p>---</p>
+<br>
+<h2>Study Tips</h2>
+<br>
+<ol>
+<li>**Practice finding partial derivatives** - essential skill</li>
+<li>**Memorize second derivative test** - very important</li>
+<li>**Understand Lagrange method** - step by step</li>
+<li>**Practice optimization problems** - common in exams</li>
+<li>**Work through all examples** carefully</li>
+<li>**Always verify your critical points** - substitute back</li>
+<li>**Check all cases** - don't miss solutions</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Previous Topic</strong>: <a href="./06-Curve-Tracing.html">Curve Tracing ←</a> | <strong>Next Topic</strong>: <a href="./08-Expected-Questions.html">Expected Questions →</a></p>
+<br>
+<br>
+        <div class="nav"><a href="index.html">🏠 Home</a> <a href="06-Curve-Tracing.html">← Previous</a> <a href="08-Expected-Questions.html">Next →</a></div>
+    </div>
+</body>
+</html>

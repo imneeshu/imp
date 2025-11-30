@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partial Derivatives - Engineering Mathematics 1</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h2 { color: #495057; margin: 30px 0 15px 0; }
+        h3 { color: #667eea; margin: 25px 0 10px 0; }
+        h4 { color: #6c757d; margin: 20px 0 10px 0; }
+        p { margin: 15px 0; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .formula-box {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .example-box {
+            background: #e7f3ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 5px;
+        }
+        .steps-box {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .nav {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .MathJax { font-size: 1.1em !important; }
+        strong { color: #495057; }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>2. Partial Derivatives - Complete Comprehensive Guide</h1>
+<br>
+<h2>📌 Table of Contents</h2>
+<ul>
+<li>[2.1 Introduction to Partial Derivatives](#21-introduction-to-partial-derivatives)</li>
+<li>[2.2 Finding Partial Derivatives - Complete Method](#22-finding-partial-derivatives---complete-method)</li>
+<li>[2.3 Total Derivative vs Partial Derivative - Detailed Comparison](#23-total-derivative-vs-partial-derivative---detailed-comparison)</li>
+<li>[2.4 Euler's Theorem - Complete Guide](#24-eulers-theorem---complete-guide)</li>
+<li>[2.5 Higher Order Partial Derivatives](#25-higher-order-partial-derivatives)</li>
+<li>[2.6 Chain Rule for Partial Derivatives](#26-chain-rule-for-partial-derivatives)</li>
+<li>[2.7 Applications and Real-World Examples](#27-applications-and-real-world-examples)</li>
+<li>[2.8 Common Mistakes and How to Avoid Them](#28-common-mistakes-and-how-to-avoid-them)</li>
+<li>[2.9 Practice Problems with Full Solutions](#29-practice-problems-with-full-solutions)</li>
+<li>[2.10 Expected Questions](#210-expected-questions)</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>2.1 Introduction to Partial Derivatives</h2>
+<br>
+<h3>What is a Partial Derivative? (Complete Explanation)</h3>
+<br>
+<p><strong>Simple Definition</strong>: When you have a function with <strong>multiple variables</strong> (like f(x,y) or f(x,y,z)), a <strong>partial derivative</strong> tells you how the function changes when you change <strong>ONE variable</strong> while keeping <strong>all other variables constant</strong>.</p>
+<br>
+<p><strong>Real-World Analogy</strong>:</p>
+<p>Imagine you're in a room with a temperature that depends on both your position (x,y) and time (t). </p>
+<ul>
+<li>The partial derivative with respect to x tells you: "If I move east, how does temperature change (assuming I stay at the same y and same time)?"</li>
+<li>The partial derivative with respect to t tells you: "If time passes, how does temperature change (assuming I don't move)?"</li>
+</ul>
+<br>
+<p><strong>Mathematical Definition</strong>:</p>
+<p>For a function f(x,y), the partial derivative with respect to x is:</p>
+<pre><code>
+∂f/∂x = lim(h→0) [f(x+h, y) - f(x,y)]/h
+
+</pre>
+<br>
+<p>This is like a regular derivative, but we only let x change, keeping y fixed.</p>
+<br>
+<h3>Why Do We Need Partial Derivatives?</h3>
+<br>
+<ol>
+<li>**Multivariable Functions**: Most real-world functions depend on multiple variables</li>
+<li>**Optimization**: Finding maximum/minimum of functions with multiple variables</li>
+<li>**Physics**: Describing how quantities change in space and time</li>
+<li>**Engineering**: Analyzing systems with multiple inputs</li>
+</ol>
+<br>
+<h3>Notation</h3>
+<br>
+<ul>
+<li>$\frac{\partial f}{\partial x}$ = partial derivative with respect to x (treat y as constant)</li>
+<li>$\frac{\partial f}{\partial y}$ = partial derivative with respect to y (treat x as constant)</li>
+<li>$f_x$ = alternative notation for $\frac{\partial f}{\partial x}$</li>
+<li>$f_y$ = alternative notation for $\frac{\partial f}{\partial y}$</li>
+<li>$\frac{\partial^2 f}{\partial x^2}$ = second partial derivative with respect to x</li>
+<li>$\frac{\partial^2 f}{\partial x \partial y}$ = mixed partial derivative (differentiate with respect to y, then x)</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>2.2 Finding Partial Derivatives - Complete Method</h2>
+<br>
+<h3>Step-by-Step Method</h3>
+<br>
+<p><strong>Step 1</strong>: Identify which variable you're differentiating with respect to</p>
+<br>
+<p><strong>Step 2</strong>: <strong>Treat all other variables as constants</strong> (this is the key!)</p>
+<br>
+<p><strong>Step 3</strong>: Use normal differentiation rules (power rule, product rule, quotient rule, chain rule)</p>
+<br>
+<p><strong>Step 4</strong>: Simplify the result</p>
+<br>
+<h3>Example 1: Basic Partial Derivatives - Complete Solution</h3>
+<br>
+<p><strong>Question</strong>: Find $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$ for f(x,y) = x²y + 3xy²</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<h4>Finding ∂f/∂x (treat y as constant):</h4>
+<br>
+<p><strong>Step 1</strong>: Identify terms</p>
+<pre><code>
+f(x,y) = x²y + 3xy²
+
+</pre>
+<br>
+<p><strong>Step 2</strong>: Treat y as constant</p>
+<ul>
+<li>In x²y: y is constant, so derivative of x²y = 2x × y = 2xy</li>
+<li>In 3xy²: y² is constant, so derivative of 3xy² = 3 × 1 × y² = 3y²</li>
+</ul>
+<br>
+<p><strong>Step 3</strong>: Combine</p>
+<pre><code>
+∂f/∂x = 2xy + 3y²
+
+</pre>
+<br>
+<p><strong>Verification</strong>: Think of it as: f(x,y) = y·x² + 3y²·x, so derivative with respect to x is 2yx + 3y²</p>
+<br>
+<h4>Finding ∂f/∂y (treat x as constant):</h4>
+<br>
+<p><strong>Step 1</strong>: Identify terms</p>
+<pre><code>
+f(x,y) = x²y + 3xy²
+
+</pre>
+<br>
+<p><strong>Step 2</strong>: Treat x as constant</p>
+<ul>
+<li>In x²y: x² is constant, so derivative of x²y = x² × 1 = x²</li>
+<li>In 3xy²: 3x is constant, so derivative of 3xy² = 3x × 2y = 6xy</li>
+</ul>
+<br>
+<p><strong>Step 3</strong>: Combine</p>
+<pre><code>
+∂f/∂y = x² + 6xy
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>:</p>
+<ul>
+<li>$\frac{\partial f}{\partial x} = 2xy + 3y²$</li>
+<li>$\frac{\partial f}{\partial y} = x² + 6xy$</li>
+</ul>
+<br>
+<h3>Example 2: Using Quotient Rule</h3>
+<br>
+<p><strong>Question</strong>: Find $\frac{\partial u}{\partial x}$ and $\frac{\partial u}{\partial y}$ for u = $\frac{xy}{x² + y²}$</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<h4>Finding ∂u/∂x:</h4>
+<br>
+<p><strong>Using Quotient Rule</strong>: $\frac{d}{dx}\left(\frac{f}{g}\right) = \frac{f'g - fg'}{g²}$</p>
+<br>
+<p>Here: f = xy, g = x² + y²</p>
+<br>
+<p><strong>Step 1</strong>: Find derivatives (treating y as constant)</p>
+<ul>
+<li>f' = $\frac{\partial}{\partial x}(xy) = y$ (since y is constant)</li>
+<li>g' = $\frac{\partial}{\partial x}(x² + y²) = 2x$ (y² is constant)</li>
+</ul>
+<br>
+<p><strong>Step 2</strong>: Apply quotient rule</p>
+<pre><code>
+∂u/∂x = [y(x² + y²) - xy(2x)]/(x² + y²)²
+
+      = [yx² + y³ - 2x²y]/(x² + y²)²
+
+      = [y³ - x²y]/(x² + y²)²
+
+      = y(y² - x²)/(x² + y²)²
+
+</pre>
+<br>
+<h4>Finding ∂u/∂y:</h4>
+<br>
+<p><strong>Step 1</strong>: Find derivatives (treating x as constant)</p>
+<ul>
+<li>f' = $\frac{\partial}{\partial y}(xy) = x$ (since x is constant)</li>
+<li>g' = $\frac{\partial}{\partial y}(x² + y²) = 2y$ (x² is constant)</li>
+</ul>
+<br>
+<p><strong>Step 2</strong>: Apply quotient rule</p>
+<pre><code>
+∂u/∂y = [x(x² + y²) - xy(2y)]/(x² + y²)²
+
+      = [x³ + xy² - 2xy²]/(x² + y²)²
+
+      = [x³ - xy²]/(x² + y²)²
+
+      = x(x² - y²)/(x² + y²)²
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>:</p>
+<ul>
+<li>$\frac{\partial u}{\partial x} = \frac{y(y² - x²)}{(x² + y²)²}$</li>
+<li>$\frac{\partial u}{\partial y} = \frac{x(x² - y²)}{(x² + y²)²}$</li>
+</ul>
+<br>
+<h3>Example 3: From Your Exam Paper - Complete Detailed Solution</h3>
+<br>
+<p><strong>Question</strong>: If u = $\frac{x² + y²}{x + y}$, find the value of $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y}$</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<h4>Method 1: Direct Calculation (Step by Step)</h4>
+<br>
+<p><strong>Step 1: Find $\frac{\partial u}{\partial x}$</strong></p>
+<br>
+<p>Using quotient rule where f = x² + y², g = x + y:</p>
+<br>
+<p><strong>Treating y as constant</strong>:</p>
+<ul>
+<li>f' = $\frac{\partial}{\partial x}(x² + y²) = 2x$</li>
+<li>g' = $\frac{\partial}{\partial x}(x + y) = 1$</li>
+</ul>
+<br>
+<pre><code>
+∂u/∂x = [(2x)(x+y) - (x²+y²)(1)]/(x+y)²
+
+      = [2x² + 2xy - x² - y²]/(x+y)²
+
+      = [x² + 2xy - y²]/(x+y)²
+
+</pre>
+<br>
+<p><strong>Step 2: Find $\frac{\partial u}{\partial y}$</strong></p>
+<br>
+<p><strong>Treating x as constant</strong>:</p>
+<ul>
+<li>f' = $\frac{\partial}{\partial y}(x² + y²) = 2y$</li>
+<li>g' = $\frac{\partial}{\partial y}(x + y) = 1$</li>
+</ul>
+<br>
+<pre><code>
+∂u/∂y = [(2y)(x+y) - (x²+y²)(1)]/(x+y)²
+
+      = [2xy + 2y² - x² - y²]/(x+y)²
+
+      = [2xy + y² - x²]/(x+y)²
+
+</pre>
+<br>
+<p><strong>Step 3: Calculate $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y}$</strong></p>
+<br>
+<pre><code>
+= x[x² + 2xy - y²]/(x+y)² + y[2xy + y² - x²]/(x+y)²
+
+= [x³ + 2x²y - xy² + 2xy² + y³ - x²y]/(x+y)²
+
+= [x³ + x²y + xy² + y³]/(x+y)²
+
+</pre>
+<br>
+<p><strong>Step 4: Factor the numerator</strong></p>
+<br>
+<p>Notice: x³ + x²y + xy² + y³ = x²(x+y) + y²(x+y) = (x+y)(x² + y²)</p>
+<br>
+<pre><code>
+= (x+y)(x² + y²)/(x+y)²
+
+= (x² + y²)/(x + y)
+
+= u
+
+</pre>
+<br>
+<p><strong>Answer</strong>: $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = u = \frac{x² + y²}{x + y}$</p>
+<br>
+<h4>Method 2: Using Euler's Theorem (Much Easier!)</h4>
+<br>
+<p><strong>Step 1: Check if u is homogeneous</strong></p>
+<br>
+<p>Replace x → tx, y → ty:</p>
+<pre><code>
+u(tx, ty) = [(tx)² + (ty)²]/[(tx) + (ty)]
+
+          = [t²x² + t²y²]/[t(x + y)]
+
+          = t²(x² + y²)/[t(x + y)]
+
+          = t × [(x² + y²)/(x + y)]
+
+          = t¹ × u(x,y)
+
+</pre>
+<br>
+<p>So u is <strong>homogeneous of degree 1</strong>.</p>
+<br>
+<p><strong>Step 2: Apply Euler's Theorem</strong></p>
+<br>
+<p>For a function homogeneous of degree n:</p>
+<pre><code>
+x(∂u/∂x) + y(∂u/∂y) = n × u
+
+</pre>
+<br>
+<p>Since n = 1:</p>
+<pre><code>
+x(∂u/∂x) + y(∂u/∂y) = 1 × u = u
+
+</pre>
+<br>
+<p><strong>Answer</strong>: $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = u$</p>
+<br>
+<p><strong>Much simpler!</strong> This is why Euler's theorem is so useful.</p>
+<br>
+<p>---</p>
+<br>
+<h2>2.3 Total Derivative vs Partial Derivative - Detailed Comparison</h2>
+<br>
+<h3>Understanding the Fundamental Difference</h3>
+<br>
+<p><strong>Partial Derivative</strong>:</p>
+<ul>
+<li>Only ONE variable changes</li>
+<li>All other variables are held CONSTANT</li>
+<li>Shows "local" change in one direction</li>
+</ul>
+<br>
+<p><strong>Total Derivative</strong>:</p>
+<ul>
+<li>ALL variables can change</li>
+<li>Considers how variables depend on each other</li>
+<li>Shows "total" change considering all dependencies</li>
+</ul>
+<br>
+<h3>Visual Analogy</h3>
+<br>
+<p>Imagine you're walking on a hill:</p>
+<ul>
+<li>**Partial derivative**: "If I only move east (x changes), how does height change?" (y stays same)</li>
+<li>**Total derivative**: "If I walk along a path where both x and y change, how does height change?"</li>
+</ul>
+<br>
+<h3>Formula for Total Derivative</h3>
+<br>
+<p><strong>For 2 variables</strong>: If u = f(x,y) and y = g(x), then:</p>
+<pre><code>
+du/dx = (∂u/∂x) + (∂u/∂y)(dy/dx)
+
+</pre>
+<br>
+<p><strong>General Case</strong>: If u = f(x₁, x₂, ..., xₙ) and each xᵢ = gᵢ(t), then:</p>
+<pre><code>
+du/dt = (∂u/∂x₁)(dx₁/dt) + (∂u/∂x₂)(dx₂/dt) + ... + (∂u/∂xₙ)(dxₙ/dt)
+
+</pre>
+<br>
+<p>This is called the <strong>chain rule</strong> for total derivatives.</p>
+<br>
+<h3>Example 4: Total vs Partial - Complete Comparison</h3>
+<br>
+<p><strong>Question</strong>: If u = x² + y² and y = x², find:</p>
+<p>(a) $\frac{\partial u}{\partial x}$ (partial derivative)</p>
+<p>(b) $\frac{du}{dx}$ (total derivative)</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<h4>(a) Partial Derivative</h4>
+<br>
+<p><strong>Step 1</strong>: Treat y as constant</p>
+<pre><code>
+u = x² + y²
+
+</pre>
+<br>
+<p><strong>Step 2</strong>: Differentiate with respect to x (y is constant)</p>
+<pre><code>
+∂u/∂x = 2x + 0 = 2x
+
+</pre>
+<br>
+<p><strong>Note</strong>: We ignore that y = x². We treat y as if it's just a constant number.</p>
+<br>
+<p><strong>Answer (a)</strong>: $\frac{\partial u}{\partial x} = 2x$</p>
+<br>
+<h4>(b) Total Derivative</h4>
+<br>
+<p><strong>Method 1: Using the Formula</strong></p>
+<br>
+<p><strong>Step 1</strong>: Find partial derivatives</p>
+<pre><code>
+∂u/∂x = 2x
+
+∂u/∂y = 2y
+
+</pre>
+<br>
+<p><strong>Step 2</strong>: Find dy/dx (since y = x²)</p>
+<pre><code>
+dy/dx = 2x
+
+</pre>
+<br>
+<p><strong>Step 3</strong>: Apply total derivative formula</p>
+<pre><code>
+du/dx = (∂u/∂x) + (∂u/∂y)(dy/dx)
+
+      = 2x + (2y)(2x)
+
+      = 2x + 4xy
+
+</pre>
+<br>
+<p><strong>Step 4</strong>: Substitute y = x²</p>
+<pre><code>
+du/dx = 2x + 4x(x²)
+
+      = 2x + 4x³
+
+</pre>
+<br>
+<p><strong>Method 2: Direct Substitution</strong></p>
+<br>
+<p>Since y = x², substitute directly:</p>
+<pre><code>
+u = x² + (x²)² = x² + x⁴
+
+</pre>
+<br>
+<p>Now differentiate:</p>
+<pre><code>
+du/dx = 2x + 4x³
+
+</pre>
+<br>
+<p><strong>Answer (b)</strong>: $\frac{du}{dx} = 2x + 4x³$</p>
+<br>
+<h4>Comparison</h4>
+<br>
+<ul>
+<li>**Partial**: $\frac{\partial u}{\partial x} = 2x$ (ignores y = x² relationship)</li>
+<li>**Total**: $\frac{du}{dx} = 2x + 4x³$ (considers y = x² relationship)</li>
+</ul>
+<br>
+<p>The total derivative is larger because it accounts for how y changes with x.</p>
+<br>
+<p>---</p>
+<br>
+<h2>2.4 Euler's Theorem - Complete Guide</h2>
+<br>
+<h3>What is a Homogeneous Function?</h3>
+<br>
+<p><strong>Definition</strong>: A function f(x,y) is <strong>homogeneous of degree n</strong> if:</p>
+<pre><code>
+f(tx, ty) = tⁿ f(x,y)
+
+</pre>
+<p>for all t > 0.</p>
+<br>
+<p><strong>Simple Explanation</strong>: If you multiply all variables by t, the function value gets multiplied by tⁿ.</p>
+<br>
+<h3>Examples of Homogeneous Functions</h3>
+<br>
+<p><strong>Example 1</strong>: f(x,y) = x² + y²</p>
+<pre><code>
+f(tx, ty) = (tx)² + (ty)² = t²x² + t²y² = t²(x² + y²) = t²f(x,y)
+
+</pre>
+<p>So f is homogeneous of <strong>degree 2</strong>.</p>
+<br>
+<p><strong>Example 2</strong>: f(x,y) = $\frac{x² + y²}{x + y}$</p>
+<pre><code>
+f(tx, ty) = [(tx)² + (ty)²]/[(tx) + (ty)]
+
+          = [t²(x² + y²)]/[t(x + y)]
+
+          = t × [(x² + y²)/(x + y)]
+
+          = t¹ × f(x,y)
+
+</pre>
+<p>So f is homogeneous of <strong>degree 1</strong>.</p>
+<br>
+<p><strong>Example 3</strong>: f(x,y) = $\frac{x}{y}$</p>
+<pre><code>
+f(tx, ty) = (tx)/(ty) = x/y = t⁰ × f(x,y)
+
+</pre>
+<p>So f is homogeneous of <strong>degree 0</strong>.</p>
+<br>
+<h3>How to Check if Function is Homogeneous - Step by Step</h3>
+<br>
+<p><strong>Step 1</strong>: Replace x → tx and y → ty in the function</p>
+<br>
+<p><strong>Step 2</strong>: Factor out powers of t</p>
+<br>
+<p><strong>Step 3</strong>: If you can write it as tⁿ × original function, it's homogeneous of degree n</p>
+<br>
+<h3>Euler's Theorem - Statement and Proof</h3>
+<br>
+<p><strong>Theorem</strong>: If u = f(x,y) is a homogeneous function of degree n, then:</p>
+<pre><code>
+x(∂u/∂x) + y(∂u/∂y) = nu
+
+</pre>
+<br>
+<p><strong>Proof Outline</strong>:</p>
+<br>
+<p>Since f(tx, ty) = tⁿ f(x,y), differentiate both sides with respect to t:</p>
+<br>
+<p>Left side (using chain rule):</p>
+<pre><code>
+∂/∂t[f(tx, ty)] = (∂f/∂(tx)) × x + (∂f/∂(ty)) × y
+
+                = (1/t)(∂f/∂x) × x + (1/t)(∂f/∂y) × y
+
+                = (1/t)[x(∂f/∂x) + y(∂f/∂y)]
+
+</pre>
+<br>
+<p>Right side:</p>
+<pre><code>
+∂/∂t[tⁿ f(x,y)] = ntⁿ⁻¹ f(x,y)
+
+</pre>
+<br>
+<p>Setting t = 1 and equating:</p>
+<pre><code>
+x(∂f/∂x) + y(∂f/∂y) = n f(x,y)
+
+</pre>
+<br>
+<p><strong>Proved!</strong></p>
+<br>
+<h3>Example 5: Applying Euler's Theorem</h3>
+<br>
+<p><strong>Question</strong>: If u = $\frac{x² + y²}{x + y}$, prove that $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = u$</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Verify Homogeneity</strong></p>
+<br>
+<p>Replace x → tx, y → ty:</p>
+<pre><code>
+u(tx, ty) = [(tx)² + (ty)²]/[(tx) + (ty)]
+
+          = [t²(x² + y²)]/[t(x + y)]
+
+          = t × [(x² + y²)/(x + y)]
+
+          = t¹ × u(x,y)
+
+</pre>
+<br>
+<p>So u is homogeneous of <strong>degree 1</strong>.</p>
+<br>
+<p><strong>Step 2: Apply Euler's Theorem</strong></p>
+<br>
+<p>For degree 1:</p>
+<pre><code>
+x(∂u/∂x) + y(∂u/∂y) = 1 × u = u
+
+</pre>
+<br>
+<p><strong>Proved!</strong></p>
+<br>
+<h3>Example 6: General Case with 3 Variables</h3>
+<br>
+<p><strong>Question</strong>: If u = $\frac{x³ + y³ + z³}{xyz}$ is homogeneous, find $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} + z\frac{\partial u}{\partial z}$</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Find Degree</strong></p>
+<br>
+<pre><code>
+u(tx, ty, tz) = [(tx)³ + (ty)³ + (tz)³]/[(tx)(ty)(tz)]
+
+              = [t³(x³ + y³ + z³)]/[t³xyz]
+
+              = (x³ + y³ + z³)/xyz
+
+              = t⁰ × u(x,y,z)
+
+</pre>
+<br>
+<p>So u is homogeneous of <strong>degree 0</strong>.</p>
+<br>
+<p><strong>Step 2: Apply Euler's Theorem (3 variables)</strong></p>
+<br>
+<p>For 3 variables, Euler's theorem is:</p>
+<pre><code>
+x(∂u/∂x) + y(∂u/∂y) + z(∂u/∂z) = n × u
+
+</pre>
+<br>
+<p>Since n = 0:</p>
+<pre><code>
+x(∂u/∂x) + y(∂u/∂y) + z(∂u/∂z) = 0 × u = 0
+
+</pre>
+<br>
+<p><strong>Answer</strong>: The expression equals <strong>0</strong>.</p>
+<br>
+<p>---</p>
+<br>
+<h2>2.5 Higher Order Partial Derivatives</h2>
+<br>
+<h3>Second Order Partial Derivatives</h3>
+<br>
+<p>For a function f(x,y), we can take partial derivatives of partial derivatives:</p>
+<br>
+<ol>
+<li>**$\frac{\partial² f}{\partial x²}$** = differentiate twice with respect to x</li>
+<li>**$\frac{\partial² f}{\partial y²}$** = differentiate twice with respect to y</li>
+<li>**$\frac{\partial² f}{\partial x \partial y}$** = differentiate with respect to y, then x</li>
+<li>**$\frac{\partial² f}{\partial y \partial x}$** = differentiate with respect to x, then y</li>
+</ol>
+<br>
+<h3>Important Theorem: Mixed Partial Derivatives</h3>
+<br>
+<p><strong>Theorem</strong>: If f and its partial derivatives are continuous, then:</p>
+<pre><code>
+∂²f/∂x∂y = ∂²f/∂y∂x
+
+</pre>
+<br>
+<p>The order of differentiation doesn't matter!</p>
+<br>
+<h3>Example 7: Higher Order Derivatives</h3>
+<br>
+<p><strong>Question</strong>: Find all second order partial derivatives of f(x,y) = x³y + xy³</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Find first order partials</strong></p>
+<pre><code>
+∂f/∂x = 3x²y + y³
+
+∂f/∂y = x³ + 3xy²
+
+</pre>
+<br>
+<p><strong>Step 2: Find second order partials</strong></p>
+<br>
+<p><strong>∂²f/∂x²</strong> (differentiate ∂f/∂x with respect to x):</p>
+<pre><code>
+∂²f/∂x² = ∂/∂x(3x²y + y³) = 6xy
+
+</pre>
+<br>
+<p><strong>∂²f/∂y²</strong> (differentiate ∂f/∂y with respect to y):</p>
+<pre><code>
+∂²f/∂y² = ∂/∂y(x³ + 3xy²) = 6xy
+
+</pre>
+<br>
+<p><strong>∂²f/∂x∂y</strong> (differentiate ∂f/∂y with respect to x):</p>
+<pre><code>
+∂²f/∂x∂y = ∂/∂x(x³ + 3xy²) = 3x² + 3y²
+
+</pre>
+<br>
+<p><strong>∂²f/∂y∂x</strong> (differentiate ∂f/∂x with respect to y):</p>
+<pre><code>
+∂²f/∂y∂x = ∂/∂y(3x²y + y³) = 3x² + 3y²
+
+</pre>
+<br>
+<p><strong>Verification</strong>: ∂²f/∂x∂y = ∂²f/∂y∂x = 3x² + 3y² ✓</p>
+<br>
+<h3>Example 8: Important Result from Exam Paper</h3>
+<br>
+<p><strong>Question</strong>: If u = f(r) where r² = x² + y², prove that:</p>
+<p>$\frac{\partial² u}{\partial x²} + \frac{\partial² u}{\partial y²} = f''(r) + \frac{1}{r}f'(r)$</p>
+<br>
+<p><strong>Complete Step-by-Step Proof</strong>:</p>
+<br>
+<p><strong>Step 1: Find ∂r/∂x and ∂r/∂y</strong></p>
+<br>
+<p>From r² = x² + y², differentiate implicitly:</p>
+<pre><code>
+2r(∂r/∂x) = 2x
+
+∂r/∂x = x/r
+
+</pre>
+<br>
+<p>Similarly:</p>
+<pre><code>
+∂r/∂y = y/r
+
+</pre>
+<br>
+<p><strong>Step 2: Find ∂u/∂x</strong></p>
+<br>
+<p>Since u = f(r):</p>
+<pre><code>
+∂u/∂x = f'(r) × (∂r/∂x) = f'(r) × (x/r)
+
+</pre>
+<br>
+<p><strong>Step 3: Find ∂²u/∂x²</strong></p>
+<br>
+<p>This requires the product rule:</p>
+<pre><code>
+∂²u/∂x² = ∂/∂x[f'(r) × (x/r)]
+
+</pre>
+<br>
+<p>Using product rule: (uv)' = u'v + uv'</p>
+<ul>
+<li>u = f'(r), v = x/r</li>
+<li>u' = f''(r) × (∂r/∂x) = f''(r) × (x/r)</li>
+<li>v' = ∂/∂x(x/r) = 1/r - x(∂r/∂x)/r² = 1/r - x²/r³ = (r² - x²)/r³ = y²/r³</li>
+</ul>
+<br>
+<p>So:</p>
+<pre><code>
+∂²u/∂x² = f''(r)(x/r)(x/r) + f'(r)(y²/r³)
+
+        = f''(r)(x²/r²) + f'(r)(y²/r³)
+
+</pre>
+<br>
+<p><strong>Step 4: Find ∂²u/∂y² (Similar Process)</strong></p>
+<br>
+<pre><code>
+∂u/∂y = f'(r) × (y/r)
+
+
+
+∂²u/∂y² = f''(r)(y/r)(y/r) + f'(r)(x²/r³)
+
+        = f''(r)(y²/r²) + f'(r)(x²/r³)
+
+</pre>
+<br>
+<p><strong>Step 5: Add Both</strong></p>
+<br>
+<pre><code>
+∂²u/∂x² + ∂²u/∂y² = f''(r)(x²/r²) + f'(r)(y²/r³) + f''(r)(y²/r²) + f'(r)(x²/r³)
+
+                  = f''(r)[(x² + y²)/r²] + f'(r)[(x² + y²)/r³]
+
+                  = f''(r)(r²/r²) + f'(r)(r²/r³)
+
+                  = f''(r) + f'(r)/r
+
+</pre>
+<br>
+<p><strong>Proved!</strong></p>
+<br>
+<p>---</p>
+<br>
+<h2>2.6 Chain Rule for Partial Derivatives</h2>
+<br>
+<h3>Chain Rule - Statement</h3>
+<br>
+<p>If u = f(x,y) and x = g(t), y = h(t), then:</p>
+<pre><code>
+du/dt = (∂u/∂x)(dx/dt) + (∂u/∂y)(dy/dt)
+
+</pre>
+<br>
+<h3>Example 9: Chain Rule Application</h3>
+<br>
+<p><strong>Question</strong>: If u = x²y, x = t², y = t³, find du/dt</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Method 1: Using Chain Rule</strong></p>
+<br>
+<pre><code>
+∂u/∂x = 2xy
+
+∂u/∂y = x²
+
+dx/dt = 2t
+
+dy/dt = 3t²
+
+
+
+du/dt = (2xy)(2t) + (x²)(3t²)
+
+      = 4xyt + 3x²t²
+
+      = 4(t²)(t³)t + 3(t²)²t²
+
+      = 4t⁶ + 3t⁶
+
+      = 7t⁶
+
+</pre>
+<br>
+<p><strong>Method 2: Direct Substitution</strong></p>
+<br>
+<pre><code>
+u = x²y = (t²)²(t³) = t⁴ × t³ = t⁷
+
+du/dt = 7t⁶
+
+</pre>
+<br>
+<p>Both methods give the same answer! ✓</p>
+<br>
+<p>---</p>
+<br>
+<h2>2.7 Applications and Real-World Examples</h2>
+<br>
+<h3>Application 1: Optimization</h3>
+<br>
+<p>Partial derivatives are used to find maximum/minimum of functions with multiple variables.</p>
+<br>
+<h3>Application 2: Physics - Heat Equation</h3>
+<br>
+<p>The heat equation uses partial derivatives:</p>
+<pre><code>
+∂u/∂t = k(∂²u/∂x² + ∂²u/∂y²)
+
+</pre>
+<br>
+<h3>Application 3: Economics - Marginal Analysis</h3>
+<br>
+<p>In economics, partial derivatives represent marginal rates (e.g., marginal cost, marginal utility).</p>
+<br>
+<p>---</p>
+<br>
+<h2>2.8 Common Mistakes and How to Avoid Them</h2>
+<br>
+<h3>Mistake 1: Not Treating Other Variables as Constants</h3>
+<br>
+<p><strong>Wrong</strong>: When finding ∂f/∂x for f(x,y) = x²y, writing: ∂f/∂x = 2x (forgetting y)</p>
+<br>
+<p><strong>Correct</strong>: ∂f/∂x = 2xy (y is constant, so it stays)</p>
+<br>
+<p><strong>Tip</strong>: Always ask: "What am I treating as constant?"</p>
+<br>
+<h3>Mistake 2: Confusing Partial and Total Derivatives</h3>
+<br>
+<p><strong>Wrong</strong>: Using partial derivative when you need total derivative</p>
+<br>
+<p><strong>Correct</strong>: Use total derivative when variables depend on each other</p>
+<br>
+<p><strong>Tip</strong>: Check if there's a relationship between variables (like y = g(x))</p>
+<br>
+<h3>Mistake 3: Forgetting Chain Rule</h3>
+<br>
+<p><strong>Wrong</strong>: When u = f(x,y) and x = g(t), writing du/dt = ∂u/∂x only</p>
+<br>
+<p><strong>Correct</strong>: du/dt = (∂u/∂x)(dx/dt) + (∂u/∂y)(dy/dt)</p>
+<br>
+<p><strong>Tip</strong>: Remember the chain rule formula!</p>
+<br>
+<h3>Mistake 4: Sign Errors in Quotient Rule</h3>
+<br>
+<p><strong>Common Error</strong>: Getting the sign wrong in (f'g - fg')</p>
+<br>
+<p><strong>Tip</strong>: Memorize: "derivative of top times bottom MINUS top times derivative of bottom"</p>
+<br>
+<h3>Mistake 5: Not Checking Homogeneity Before Using Euler's Theorem</h3>
+<br>
+<p><strong>Wrong</strong>: Using Euler's theorem without checking if function is homogeneous</p>
+<br>
+<p><strong>Correct</strong>: Always verify homogeneity first</p>
+<br>
+<p><strong>Tip</strong>: Test with f(tx, ty) = tⁿ f(x,y)</p>
+<br>
+<p>---</p>
+<br>
+<h2>2.9 Practice Problems with Full Solutions</h2>
+<br>
+<h3>Practice Problem 1</h3>
+<br>
+<p><strong>Question</strong>: Find all first and second order partial derivatives of f(x,y) = e^(xy)</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>First Order</strong>:</p>
+<pre><code>
+∂f/∂x = e^(xy) × y = ye^(xy)
+
+∂f/∂y = e^(xy) × x = xe^(xy)
+
+</pre>
+<br>
+<p><strong>Second Order</strong>:</p>
+<pre><code>
+∂²f/∂x² = ∂/∂x(ye^(xy)) = y × ye^(xy) = y²e^(xy)
+
+∂²f/∂y² = ∂/∂y(xe^(xy)) = x × xe^(xy) = x²e^(xy)
+
+∂²f/∂x∂y = ∂/∂x(xe^(xy)) = e^(xy) + x × ye^(xy) = e^(xy)(1 + xy)
+
+∂²f/∂y∂x = ∂/∂y(ye^(xy)) = e^(xy) + y × xe^(xy) = e^(xy)(1 + xy)
+
+</pre>
+<br>
+<h3>Practice Problem 2</h3>
+<br>
+<p><strong>Question</strong>: If u = x² + y² + z² and x = r sin θ cos φ, y = r sin θ sin φ, z = r cos θ, find ∂u/∂r</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p>Using chain rule:</p>
+<pre><code>
+∂u/∂r = (∂u/∂x)(∂x/∂r) + (∂u/∂y)(∂y/∂r) + (∂u/∂z)(∂z/∂r)
+
+      = (2x)(sin θ cos φ) + (2y)(sin θ sin φ) + (2z)(cos θ)
+
+      = 2r sin²θ cos²φ + 2r sin²θ sin²φ + 2r cos²θ
+
+      = 2r(sin²θ(cos²φ + sin²φ) + cos²θ)
+
+      = 2r(sin²θ + cos²θ)
+
+      = 2r
+
+</pre>
+<br>
+<p>---</p>
+<br>
+<h2>2.10 Expected Questions</h2>
+<br>
+<h3>Short Answer Type (2 marks)</h3>
+<br>
+<ol>
+<li>**What is the difference between total and partial derivatives?**</li>
+<li>**If u = f(x,y) is homogeneous of degree n, what is $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y}$?**</li>
+<li>**Find $\frac{\partial}{\partial x}(x²y + xy²)$**</li>
+</ol>
+<br>
+<h3>Medium Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**If u = $\frac{x² + y²}{x + y}$, find $x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y}$**</li>
+<li>**Find nth derivative of tan⁻¹(x/a)**</li>
+<li>**If u = f(r) where r² = x² + y², prove that $\frac{\partial² u}{\partial x²} + \frac{\partial² u}{\partial y²} = f''(r) + \frac{1}{r}f'(r)$**</li>
+</ol>
+<br>
+<h3>Long Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Complete proof of Euler's theorem**</li>
+<li>**Higher order partial derivatives with applications**</li>
+<li>**Chain rule for partial derivatives**</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>Important Formulas Summary</h2>
+<br>
+<ol>
+<li>**Partial Derivative**: $\frac{\partial f}{\partial x}$ (treat other variables as constants)</li>
+</ol>
+<br>
+<ol>
+<li>**Total Derivative**: $\frac{du}{dx} = \frac{\partial u}{\partial x} + \frac{\partial u}{\partial y}\frac{dy}{dx}$</li>
+</ol>
+<br>
+<ol>
+<li>**Euler's Theorem**: If u is homogeneous of degree n:</li>
+<pre><code>
+   x(∂u/∂x) + y(∂u/∂y) = nu
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**For 3 variables**:</li>
+<pre><code>
+   x(∂u/∂x) + y(∂u/∂y) + z(∂u/∂z) = nu
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**Mixed Partials**: $\frac{\partial² f}{\partial x \partial y} = \frac{\partial² f}{\partial y \partial x}$ (if continuous)</li>
+</ol>
+<br>
+<ol>
+<li>**Chain Rule**: $\frac{du}{dt} = \frac{\partial u}{\partial x}\frac{dx}{dt} + \frac{\partial u}{\partial y}\frac{dy}{dt}$</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>Study Tips</h2>
+<br>
+<ol>
+<li>**Practice finding partial derivatives** of various functions regularly</li>
+<li>**Memorize Euler's theorem** - it saves a lot of calculation!</li>
+<li>**Understand the difference** between partial and total derivatives thoroughly</li>
+<li>**Practice chain rule** problems - very common</li>
+<li>**Work through all examples** step by step</li>
+<li>**Always verify** your answers when possible</li>
+<li>**Practice higher order derivatives** - they appear frequently</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Previous Topic</strong>: <a href="./01-Matrices.html">Matrices ←</a> | <strong>Next Topic</strong>: <a href="./03-Jacobians.html">Jacobians →</a></p>
+<br>
+        <div class="nav"><a href="index.html">🏠 Home</a> <a href="01-Matrices.html">← Previous</a> <a href="03-Jacobians.html">Next →</a></div>
+    </div>
+</body>
+</html>

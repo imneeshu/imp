@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vector Calculus - Engineering Mathematics 1</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h2 { color: #495057; margin: 30px 0 15px 0; }
+        h3 { color: #667eea; margin: 25px 0 10px 0; }
+        h4 { color: #6c757d; margin: 20px 0 10px 0; }
+        p { margin: 15px 0; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .formula-box {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .example-box {
+            background: #e7f3ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 5px;
+        }
+        .steps-box {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .nav {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .MathJax { font-size: 1.1em !important; }
+        strong { color: #495057; }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>5. Vector Calculus - Complete Guide</h1>
+<br>
+<h2>📌 Table of Contents</h2>
+<ul>
+<li>[5.1 Gradient (grad)](#51-gradient-grad)</li>
+<li>[5.2 Divergence (div)](#52-divergence-div)</li>
+<li>[5.3 Curl](#53-curl)</li>
+<li>[5.4 Irrotational Vector](#54-irrotational-vector)</li>
+<li>[5.5 Stokes' Theorem](#55-stokes-theorem)</li>
+<li>[5.6 Liouville's Theorem](#56-liouvilles-theorem)</li>
+<li>[Expected Questions](#expected-questions)</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>5.1 Gradient (grad)</h2>
+<br>
+<h3>Simple Explanation</h3>
+<br>
+<p><strong>Gradient</strong> points in the direction of <strong>steepest increase</strong> of a function. It's like the "slope" but in multiple dimensions.</p>
+<br>
+<p>Think of it like this:</p>
+<ul>
+<li>In 2D: Gradient shows the direction of steepest uphill</li>
+<li>In 3D: Gradient is a vector pointing where the function increases fastest</li>
+</ul>
+<br>
+<h3>Formula</h3>
+<br>
+<p>For a scalar function φ(x,y,z):</p>
+<pre><code>
+grad φ = ∇φ = (∂φ/∂x)î + (∂φ/∂y)ĵ + (∂φ/∂z)k̂
+
+</pre>
+<br>
+<p>Where:</p>
+<ul>
+<li>∇ (del/nabla) is the gradient operator</li>
+<li>î, ĵ, k̂ are unit vectors in x, y, z directions</li>
+</ul>
+<br>
+<h3>Properties</h3>
+<br>
+<ol>
+<li>**Direction**: Points in direction of maximum increase</li>
+<li>**Magnitude**: Rate of maximum increase</li>
+<li>**Perpendicular**: To level surfaces (surfaces where φ = constant)</li>
+</ol>
+<br>
+<h3>Example 1: Finding Gradient</h3>
+<br>
+<p><strong>Question</strong>: Find grad φ where φ = x² + y² + z²</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<pre><code>
+∂φ/∂x = 2x
+
+∂φ/∂y = 2y
+
+∂φ/∂z = 2z
+
+
+
+grad φ = 2x î + 2y ĵ + 2z k̂
+
+       = 2(x î + y ĵ + z k̂)
+
+       = 2r⃗
+
+</pre>
+<br>
+<p>Where r⃗ = xî + yĵ + zk̂ is the position vector.</p>
+<br>
+<p>---</p>
+<br>
+<h2>5.2 Divergence (div)</h2>
+<br>
+<h3>Simple Explanation</h3>
+<br>
+<p><strong>Divergence</strong> measures how much a vector field "spreads out" or "converges" at a point.</p>
+<br>
+<p>Think of it like this:</p>
+<ul>
+<li>**Positive divergence**: Vector field is "spreading out" (like water flowing from a source)</li>
+<li>**Negative divergence**: Vector field is "converging" (like water going into a sink)</li>
+<li>**Zero divergence**: Vector field is "incompressible" (like water in steady flow)</li>
+</ul>
+<br>
+<h3>Formula</h3>
+<br>
+<p>For a vector field F⃗ = Fₓî + Fᵧĵ + Fᵢk̂:</p>
+<pre><code>
+div F⃗ = ∇·F⃗ = ∂Fₓ/∂x + ∂Fᵧ/∂y + ∂Fᵢ/∂z
+
+</pre>
+<br>
+<h3>Example 2: Finding Divergence</h3>
+<br>
+<p><strong>Question</strong>: Find div F⃗ where F⃗ = x²î + y²ĵ + z²k̂</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<pre><code>
+div F⃗ = ∂(x²)/∂x + ∂(y²)/∂y + ∂(z²)/∂z
+
+       = 2x + 2y + 2z
+
+       = 2(x + y + z)
+
+</pre>
+<br>
+<h3>Example 3: Important Result (From Exam Paper)</h3>
+<br>
+<p><strong>Question</strong>: Show that div(grad rⁿ) = n(n+1)rⁿ⁻²</p>
+<p>Where r = |r⃗| = √(x² + y² + z²)</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p>Step 1: Find grad rⁿ</p>
+<pre><code>
+r = √(x² + y² + z²)
+
+rⁿ = (x² + y² + z²)^(n/2)
+
+
+
+∂(rⁿ)/∂x = n rⁿ⁻¹ × (∂r/∂x)
+
+         = n rⁿ⁻¹ × (x/r)
+
+         = n rⁿ⁻² x
+
+
+
+Similarly:
+
+∂(rⁿ)/∂y = n rⁿ⁻² y
+
+∂(rⁿ)/∂z = n rⁿ⁻² z
+
+
+
+grad rⁿ = n rⁿ⁻² (x î + y ĵ + z k̂)
+
+        = n rⁿ⁻² r⃗
+
+</pre>
+<br>
+<p>Step 2: Find div(grad rⁿ)</p>
+<pre><code>
+div(grad rⁿ) = div[n rⁿ⁻² r⃗]
+
+             = n div[rⁿ⁻² r⃗]
+
+</pre>
+<br>
+<p>Now, r⃗ = xî + yĵ + zk̂, so rⁿ⁻² r⃗ = rⁿ⁻² x î + rⁿ⁻² y ĵ + rⁿ⁻² z k̂</p>
+<br>
+<pre><code>
+div[rⁿ⁻² r⃗] = ∂(rⁿ⁻² x)/∂x + ∂(rⁿ⁻² y)/∂y + ∂(rⁿ⁻² z)/∂z
+
+</pre>
+<br>
+<p>Let's calculate first term:</p>
+<pre><code>
+∂(rⁿ⁻² x)/∂x = (n-2)rⁿ⁻³ (x/r) × x + rⁿ⁻² × 1
+
+             = (n-2)rⁿ⁻⁴ x² + rⁿ⁻²
+
+</pre>
+<br>
+<p>Similarly:</p>
+<pre><code>
+∂(rⁿ⁻² y)/∂y = (n-2)rⁿ⁻⁴ y² + rⁿ⁻²
+
+∂(rⁿ⁻² z)/∂z = (n-2)rⁿ⁻⁴ z² + rⁿ⁻²
+
+</pre>
+<br>
+<p>Adding:</p>
+<pre><code>
+div[rⁿ⁻² r⃗] = (n-2)rⁿ⁻⁴ (x² + y² + z²) + 3rⁿ⁻²
+
+             = (n-2)rⁿ⁻⁴ r² + 3rⁿ⁻²
+
+             = (n-2)rⁿ⁻² + 3rⁿ⁻²
+
+             = (n+1)rⁿ⁻²
+
+</pre>
+<br>
+<p>Therefore:</p>
+<pre><code>
+div(grad rⁿ) = n × (n+1)rⁿ⁻²
+
+             = n(n+1)rⁿ⁻²
+
+</pre>
+<br>
+<p><strong>Proved!</strong></p>
+<br>
+<p>---</p>
+<br>
+<h2>5.3 Curl</h2>
+<br>
+<h3>Simple Explanation</h3>
+<br>
+<p><strong>Curl</strong> measures the "rotation" or "twist" of a vector field.</p>
+<br>
+<p>Think of it like this:</p>
+<ul>
+<li>**Non-zero curl**: Vector field has rotation (like a whirlpool)</li>
+<li>**Zero curl**: Vector field is "irrotational" (no rotation)</li>
+</ul>
+<br>
+<h3>Formula</h3>
+<br>
+<p>For a vector field F⃗ = Fₓî + Fᵧĵ + Fᵢk̂:</p>
+<pre><code>
+curl F⃗ = ∇ × F⃗ = |î     ĵ     k̂    |
+
+                  |∂/∂x  ∂/∂y  ∂/∂z |
+
+                  |Fₓ    Fᵧ    Fᵢ   |
+
+
+
+= î(∂Fᵢ/∂y - ∂Fᵧ/∂z) - ĵ(∂Fᵢ/∂x - ∂Fₓ/∂z) + k̂(∂Fᵧ/∂x - ∂Fₓ/∂y)
+
+</pre>
+<br>
+<h3>Example 4: Finding Curl (From Exam Paper)</h3>
+<br>
+<p><strong>Question</strong>: Prove that curl r⃗ = 0</p>
+<p>Where r⃗ = xî + yĵ + zk̂</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p>Step 1: Write curl r⃗</p>
+<pre><code>
+curl r⃗ = |î     ĵ     k̂    |
+
+         |∂/∂x  ∂/∂y  ∂/∂z |
+
+         |x     y     z    |
+
+</pre>
+<br>
+<p>Step 2: Calculate</p>
+<pre><code>
+= î(∂z/∂y - ∂y/∂z) - ĵ(∂z/∂x - ∂x/∂z) + k̂(∂y/∂x - ∂x/∂y)
+
+= î(0 - 0) - ĵ(0 - 0) + k̂(0 - 0)
+
+= 0
+
+</pre>
+<br>
+<p><strong>Proved!</strong></p>
+<br>
+<h3>Example 5: General Curl</h3>
+<br>
+<p><strong>Question</strong>: Find curl F⃗ where F⃗ = (x² + y²)î - 2xyĵ</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p>Step 1: Identify components</p>
+<ul>
+<li>Fₓ = x² + y²</li>
+<li>Fᵧ = -2xy</li>
+<li>Fᵢ = 0</li>
+</ul>
+<br>
+<p>Step 2: Calculate curl</p>
+<pre><code>
+curl F⃗ = |î     ĵ     k̂        |
+
+         |∂/∂x  ∂/∂y  ∂/∂z     |
+
+         |x²+y² -2xy  0        |
+
+
+
+= î(∂(0)/∂y - ∂(-2xy)/∂z) - ĵ(∂(0)/∂x - ∂(x²+y²)/∂z) + k̂(∂(-2xy)/∂x - ∂(x²+y²)/∂y)
+
+= î(0 - 0) - ĵ(0 - 0) + k̂(-2y - 2y)
+
+= -4y k̂
+
+</pre>
+<br>
+<p><strong>Answer</strong>: curl F⃗ = -4y k̂</p>
+<br>
+<p>---</p>
+<br>
+<h2>5.4 Irrotational Vector</h2>
+<br>
+<h3>Definition</h3>
+<br>
+<p>A vector field is <strong>irrotational</strong> if <strong>curl = 0</strong>.</p>
+<br>
+<h3>Important Property</h3>
+<br>
+<p>If F⃗ = grad φ (i.e., F⃗ is a gradient field), then:</p>
+<pre><code>
+curl F⃗ = curl(grad φ) = 0
+
+</pre>
+<br>
+<p>This is always true! <strong>Gradient fields are always irrotational</strong>.</p>
+<br>
+<h3>Example 6: Irrotational Vector (From Exam Paper)</h3>
+<br>
+<p><strong>Question</strong>: Show that f(r)r⃗ is irrotational</p>
+<p>Where r⃗ = xî + yĵ + zk̂ and r = |r⃗|</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p>Step 1: Find curl[f(r)r⃗]</p>
+<br>
+<p>Using product rule for curl:</p>
+<pre><code>
+curl[f(r)r⃗] = f(r) curl(r⃗) + grad f(r) × r⃗
+
+</pre>
+<br>
+<p>Step 2: We know curl(r⃗) = 0 (from Example 4)</p>
+<br>
+<p>Step 3: Find grad f(r)</p>
+<pre><code>
+grad f(r) = f'(r) × grad r
+
+          = f'(r) × (r⃗/r)
+
+          = (f'(r)/r) r⃗
+
+</pre>
+<br>
+<p>Step 4: Calculate grad f(r) × r⃗</p>
+<pre><code>
+grad f(r) × r⃗ = [(f'(r)/r) r⃗] × r⃗
+
+               = (f'(r)/r) (r⃗ × r⃗)
+
+               = (f'(r)/r) × 0
+
+               = 0
+
+</pre>
+<br>
+<p>(Because r⃗ × r⃗ = 0 - any vector cross itself is zero)</p>
+<br>
+<p>Step 5: Therefore</p>
+<pre><code>
+curl[f(r)r⃗] = f(r) × 0 + 0 = 0
+
+</pre>
+<br>
+<p><strong>Proved!</strong> f(r)r⃗ is irrotational.</p>
+<br>
+<p>---</p>
+<br>
+<h2>5.5 Stokes' Theorem</h2>
+<br>
+<h3>Statement</h3>
+<br>
+<p><strong>Stokes' Theorem</strong> relates a <strong>line integral</strong> around a closed curve to a <strong>surface integral</strong> over a surface bounded by that curve.</p>
+<br>
+<pre><code>
+∮_C F⃗ · dr⃗ = ∬_S (curl F⃗) · n̂ dS
+
+</pre>
+<br>
+<p>Where:</p>
+<ul>
+<li>C is a closed curve</li>
+<li>S is any surface bounded by C</li>
+<li>n̂ is the unit normal to S</li>
+</ul>
+<br>
+<h3>Simple Explanation</h3>
+<br>
+<p>The "circulation" around a closed curve equals the "total rotation" through any surface bounded by that curve.</p>
+<br>
+<h3>Example 7: Verify Stokes' Theorem (From Exam Paper)</h3>
+<br>
+<p><strong>Question</strong>: Verify Stokes' theorem for F⃗ = (x² + y²)î - 2xyĵ taken round the rectangle bounded by x = 0, x = a, y = 0, y = b.</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Calculate curl F⃗</strong></p>
+<br>
+<p>From Example 5, we found:</p>
+<pre><code>
+curl F⃗ = -4y k̂
+
+</pre>
+<br>
+<p><strong>Step 2: Evaluate Surface Integral (Right Side)</strong></p>
+<br>
+<p>The rectangle is in xy-plane, so n̂ = k̂</p>
+<br>
+<pre><code>
+∬_S (curl F⃗) · n̂ dS = ∬_S (-4y k̂) · k̂ dS
+
+                     = ∬_S -4y dS
+
+                     = ∫₀ᵃ ∫₀ᵇ -4y dy dx
+
+                     = ∫₀ᵃ [-2y²]₀ᵇ dx
+
+                     = ∫₀ᵃ -2b² dx
+
+                     = -2ab²
+
+</pre>
+<br>
+<p><strong>Step 3: Evaluate Line Integral (Left Side)</strong></p>
+<br>
+<p>We need to integrate around the rectangle boundary:</p>
+<br>
+<p><strong>Path 1</strong>: From (0,0) to (a,0) along x-axis (y=0, dy=0)</p>
+<pre><code>
+∫ F⃗ · dr⃗ = ∫₀ᵃ (x² + 0²) dx - 2(0)(0) dy
+
+          = ∫₀ᵃ x² dx
+
+          = [x³/3]₀ᵃ
+
+          = a³/3
+
+</pre>
+<br>
+<p><strong>Path 2</strong>: From (a,0) to (a,b) along x=a (dx=0)</p>
+<pre><code>
+∫ F⃗ · dr⃗ = ∫₀ᵇ (a² + y²)(0) - 2a y dy
+
+          = ∫₀ᵇ -2ay dy
+
+          = [-ay²]₀ᵇ
+
+          = -ab²
+
+</pre>
+<br>
+<p><strong>Path 3</strong>: From (a,b) to (0,b) along y=b (dy=0)</p>
+<pre><code>
+∫ F⃗ · dr⃗ = ∫₀ᵃ (x² + b²) dx - 2xb(0)
+
+          = ∫₀ᵃ (x² + b²) dx
+
+          = [x³/3 + b²x]₀ᵃ
+
+          = a³/3 + ab²
+
+</pre>
+<br>
+<p><strong>Path 4</strong>: From (0,b) to (0,0) along x=0 (dx=0)</p>
+<pre><code>
+∫ F⃗ · dr⃗ = ∫₀ᵇ (0 + y²)(0) - 2(0)y dy
+
+          = 0
+
+</pre>
+<br>
+<p><strong>Total Line Integral</strong>:</p>
+<pre><code>
+= a³/3 + (-ab²) + (a³/3 + ab²) + 0
+
+= 2a³/3
+
+</pre>
+<br>
+<p>Wait, this doesn't match! Let me recalculate...</p>
+<br>
+<p>Actually, for Path 3, we're going from (a,b) to (0,b), so x goes from a to 0:</p>
+<pre><code>
+∫ F⃗ · dr⃗ = ∫ₐ⁰ (x² + b²) dx
+
+          = [x³/3 + b²x]ₐ⁰
+
+          = 0 - (a³/3 + ab²)
+
+          = -a³/3 - ab²
+
+</pre>
+<br>
+<p>And Path 4, from (0,b) to (0,0), y goes from b to 0:</p>
+<pre><code>
+∫ F⃗ · dr⃗ = ∫ᵇ⁰ -2(0)y dy = 0
+
+</pre>
+<br>
+<p><strong>Recalculating Total</strong>:</p>
+<pre><code>
+= a³/3 + (-ab²) + (-a³/3 - ab²) + 0
+
+= -2ab²
+
+</pre>
+<br>
+<p><strong>Step 4: Compare</strong></p>
+<br>
+<ul>
+<li>Surface integral: -2ab² ✓</li>
+<li>Line integral: -2ab² ✓</li>
+</ul>
+<br>
+<p><strong>Stokes' theorem verified!</strong></p>
+<br>
+<p>---</p>
+<br>
+<h2>5.6 Liouville's Theorem</h2>
+<br>
+<h3>Statement</h3>
+<br>
+<p>If f(z) is an <strong>entire function</strong> (analytic everywhere) and <strong>bounded</strong> (|f(z)| ≤ M for all z), then f(z) is <strong>constant</strong>.</p>
+<br>
+<h3>Simple Explanation</h3>
+<br>
+<p>A function that:</p>
+<ul>
+<li>Is defined everywhere (entire)</li>
+<li>Doesn't grow too fast (bounded)</li>
+</ul>
+<br>
+<p>Must be constant. It can't vary if it's bounded everywhere.</p>
+<br>
+<h3>Key Points</h3>
+<br>
+<ol>
+<li>**Entire function**: Analytic (differentiable) at every point in complex plane</li>
+<li>**Bounded**: There exists M such that |f(z)| ≤ M for all z</li>
+<li>**Conclusion**: f(z) = constant</li>
+</ol>
+<br>
+<h3>Application</h3>
+<br>
+<p>Used in complex analysis to prove that certain functions must be constant.</p>
+<br>
+<p>---</p>
+<br>
+<h2>Expected Questions</h2>
+<br>
+<h3>Short Answer Type (2 marks)</h3>
+<br>
+<ol>
+<li>**Prove that curl r⃗ = 0**</li>
+</ol>
+<ul>
+<li>Calculate curl of position vector</li>
+</ul>
+<br>
+<ol>
+<li>**What is divergence?**</li>
+</ol>
+<ul>
+<li>Measure of how vector field spreads out</li>
+</ul>
+<br>
+<ol>
+<li>**State Stokes' theorem**</li>
+</ol>
+<ul>
+<li>Statement of the theorem</li>
+</ul>
+<br>
+<ol>
+<li>**State Liouville's theorem**</li>
+</ol>
+<ul>
+<li>Statement</li>
+</ul>
+<br>
+<h3>Medium Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Show that div(grad rⁿ) = n(n+1)rⁿ⁻²**</li>
+</ol>
+<ul>
+<li>Step by step calculation</li>
+</ul>
+<br>
+<ol>
+<li>**Show that f(r)r⃗ is irrotational**</li>
+</ol>
+<ul>
+<li>Use curl properties</li>
+</ul>
+<br>
+<ol>
+<li>**Find curl of given vector field**</li>
+</ol>
+<ul>
+<li>Calculate using determinant</li>
+</ul>
+<br>
+<h3>Long Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Verify Stokes' theorem for given vector field**</li>
+</ol>
+<ul>
+<li>Calculate both sides</li>
+<li>Show they're equal</li>
+</ul>
+<br>
+<ol>
+<li>**Prove various vector identities**</li>
+</ol>
+<ul>
+<li>Using definitions</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>Important Formulas</h2>
+<br>
+<ol>
+<li>**Gradient**:</li>
+<pre><code>
+   grad φ = ∇φ = (∂φ/∂x)î + (∂φ/∂y)ĵ + (∂φ/∂z)k̂
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**Divergence**:</li>
+<pre><code>
+   div F⃗ = ∇·F⃗ = ∂Fₓ/∂x + ∂Fᵧ/∂y + ∂Fᵢ/∂z
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**Curl**:</li>
+<pre><code>
+   curl F⃗ = ∇ × F⃗ = |î     ĵ     k̂    |
+
+                    |∂/∂x  ∂/∂y  ∂/∂z |
+
+                    |Fₓ    Fᵧ    Fᵢ   |
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**Important Results**:</li>
+</ol>
+<ul>
+<li>curl r⃗ = 0</li>
+<li>div(grad rⁿ) = n(n+1)rⁿ⁻²</li>
+<li>curl(grad φ) = 0 (always)</li>
+<li>div(curl F⃗) = 0 (always)</li>
+</ul>
+<br>
+<ol>
+<li>**Stokes' Theorem**:</li>
+<pre><code>
+   ∮_C F⃗ · dr⃗ = ∬_S (curl F⃗) · n̂ dS
+
+</pre>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>5.7 Common Mistakes and How to Avoid Them</h2>
+<br>
+<h3>Mistake 1: Wrong Order in Cross Product</h3>
+<br>
+<p><strong>Wrong</strong>: Calculating curl with wrong determinant expansion</p>
+<br>
+<p><strong>Correct</strong>: Always use the standard determinant formula:</p>
+<pre><code>
+curl F⃗ = î(∂Fᵢ/∂y - ∂Fᵧ/∂z) - ĵ(∂Fᵢ/∂x - ∂Fₓ/∂z) + k̂(∂Fᵧ/∂x - ∂Fₓ/∂y)
+
+</pre>
+<br>
+<p><strong>Tip</strong>: Note the minus sign before the ĵ term!</p>
+<br>
+<h3>Mistake 2: Forgetting Chain Rule in grad rⁿ</h3>
+<br>
+<p><strong>Wrong</strong>: Writing grad rⁿ = n rⁿ⁻¹ directly</p>
+<br>
+<p><strong>Correct</strong>: grad rⁿ = n rⁿ⁻² r⃗ (need to find grad r first)</p>
+<br>
+<p><strong>Tip</strong>: Remember r = √(x² + y² + z²), so ∂r/∂x = x/r</p>
+<br>
+<h3>Mistake 3: Sign Errors in Stokes' Theorem</h3>
+<br>
+<p><strong>Wrong</strong>: Wrong direction when integrating around closed curve</p>
+<br>
+<p><strong>Correct</strong>: Always go counterclockwise (right-hand rule)</p>
+<br>
+<p><strong>Tip</strong>: Check that your normal vector and curve direction are consistent</p>
+<br>
+<h3>Mistake 4: Confusing div and curl</h3>
+<br>
+<p><strong>Wrong</strong>: Using divergence formula for curl</p>
+<br>
+<p><strong>Correct</strong>: </p>
+<ul>
+<li>div = dot product (scalar result)</li>
+<li>curl = cross product (vector result)</li>
+</ul>
+<br>
+<p><strong>Tip</strong>: div uses · (dot), curl uses × (cross)</p>
+<br>
+<h3>Mistake 5: Not Simplifying Results</h3>
+<br>
+<p><strong>Wrong</strong>: Leaving answers in complicated form</p>
+<br>
+<p><strong>Correct</strong>: Always simplify using r² = x² + y² + z² when possible</p>
+<br>
+<p><strong>Tip</strong>: Look for opportunities to factor and simplify</p>
+<br>
+<p>---</p>
+<br>
+<h2>5.8 Practice Problems with Full Solutions</h2>
+<br>
+<h3>Practice Problem 1</h3>
+<br>
+<p><strong>Question</strong>: Find grad φ where φ = x²y + y²z + z²x</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<pre><code>
+∂φ/∂x = 2xy + z²
+
+∂φ/∂y = x² + 2yz
+
+∂φ/∂z = y² + 2zx
+
+
+
+grad φ = (2xy + z²)î + (x² + 2yz)ĵ + (y² + 2zx)k̂
+
+</pre>
+<br>
+<h3>Practice Problem 2</h3>
+<br>
+<p><strong>Question</strong>: Find div F⃗ where F⃗ = (x² + yz)î + (y² + zx)ĵ + (z² + xy)k̂</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<pre><code>
+div F⃗ = ∂(x² + yz)/∂x + ∂(y² + zx)/∂y + ∂(z² + xy)/∂z
+
+       = 2x + 2y + 2z
+
+       = 2(x + y + z)
+
+</pre>
+<br>
+<p>---</p>
+<br>
+<h2>Study Tips</h2>
+<br>
+<ol>
+<li>**Memorize the formulas** for grad, div, curl</li>
+<li>**Practice calculating** each one regularly</li>
+<li>**Understand the physical meaning** of each operation</li>
+<li>**Learn important results** like curl r⃗ = 0, div(grad rⁿ) = n(n+1)rⁿ⁻²</li>
+<li>**Practice Stokes' theorem** verification problems</li>
+<li>**Always check your work** by verifying identities</li>
+<li>**Work through examples** step by step</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Previous Topic</strong>: <a href="./04-Multiple-Integrals.html">Multiple Integrals ←</a> | <strong>Next Topic</strong>: <a href="./06-Curve-Tracing.html">Curve Tracing →</a></p>
+<br>
+<br>
+        <div class="nav"><a href="index.html">🏠 Home</a> <a href="04-Multiple-Integrals.html">← Previous</a> <a href="06-Curve-Tracing.html">Next →</a></div>
+    </div>
+</body>
+</html>

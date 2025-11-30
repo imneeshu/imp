@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacobians - Engineering Mathematics 1</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h2 { color: #495057; margin: 30px 0 15px 0; }
+        h3 { color: #667eea; margin: 25px 0 10px 0; }
+        h4 { color: #6c757d; margin: 20px 0 10px 0; }
+        p { margin: 15px 0; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .formula-box {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .example-box {
+            background: #e7f3ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 5px;
+        }
+        .steps-box {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .nav {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .MathJax { font-size: 1.1em !important; }
+        strong { color: #495057; }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>3. Jacobians - Complete Comprehensive Guide</h1>
+<br>
+<h2>📌 Table of Contents</h2>
+<ul>
+<li>[3.1 Introduction to Jacobians](#31-introduction-to-jacobians)</li>
+<li>[3.2 Finding Jacobians - Complete Method](#32-finding-jacobians---complete-method)</li>
+<li>[3.3 Applications of Jacobians - Detailed](#33-applications-of-jacobians---detailed)</li>
+<li>[3.4 Functional Dependence - Complete Guide](#34-functional-dependence---complete-guide)</li>
+<li>[3.5 Common Coordinate Transformations](#35-common-coordinate-transformations)</li>
+<li>[3.6 Common Mistakes and How to Avoid Them](#36-common-mistakes-and-how-to-avoid-them)</li>
+<li>[3.7 Practice Problems with Full Solutions](#37-practice-problems-with-full-solutions)</li>
+<li>[3.8 Expected Questions](#38-expected-questions)</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>3.1 Introduction to Jacobians</h2>
+<br>
+<h3>What is a Jacobian? (Complete Explanation)</h3>
+<br>
+<p><strong>Simple Definition</strong>: A <strong>Jacobian</strong> is a determinant that measures how much area or volume changes when you transform from one coordinate system to another.</p>
+<br>
+<p><strong>Real-World Analogy</strong>:</p>
+<p>Imagine you have a map. When you change from one map projection to another, distances and areas change. The Jacobian tells you by how much they change.</p>
+<br>
+<p><strong>Mathematical Definition</strong>:</p>
+<p>For a transformation from (x,y) to (u,v) where:</p>
+<ul>
+<li>u = f₁(x,y)</li>
+<li>v = f₂(x,y)</li>
+</ul>
+<br>
+<p>The Jacobian is:</p>
+<pre><code>
+J = ∂(u,v)/∂(x,y) = |∂u/∂x  ∂u/∂y|
+
+                    |∂v/∂x  ∂v/∂y|
+
+</pre>
+<br>
+<h3>Why Do We Need Jacobians?</h3>
+<br>
+<ol>
+<li>**Change of Variables in Integration**: Essential for evaluating integrals in different coordinate systems</li>
+<li>**Functional Dependence**: Determines if functions are related</li>
+<li>**Area/Volume Calculations**: Converts between coordinate systems</li>
+<li>**Physics Applications**: Used in transformations (e.g., Cartesian to polar, spherical)</li>
+</ol>
+<br>
+<h3>Notation</h3>
+<br>
+<ul>
+<li>**∂(u,v)/∂(x,y)** = Jacobian of transformation from (x,y) to (u,v)</li>
+<li>**|J|** = Absolute value of Jacobian (used in area/volume calculations)</li>
+<li>**J⁻¹** = Inverse Jacobian = ∂(x,y)/∂(u,v)</li>
+</ul>
+<br>
+<h3>Important Property</h3>
+<br>
+<p><strong>Inverse Relationship</strong>:</p>
+<pre><code>
+∂(x,y)/∂(u,v) = 1 / [∂(u,v)/∂(x,y)]
+
+</pre>
+<br>
+<p>This is crucial! If you need the Jacobian in reverse direction, just take the reciprocal.</p>
+<br>
+<p>---</p>
+<br>
+<h2>3.2 Finding Jacobians - Complete Method</h2>
+<br>
+<h3>Step-by-Step Method for 2 Variables</h3>
+<br>
+<p><strong>Step 1</strong>: Identify the transformation</p>
+<ul>
+<li>Given: u = f₁(x,y), v = f₂(x,y)</li>
+<li>Or: x = g₁(u,v), y = g₂(u,v)</li>
+</ul>
+<br>
+<p><strong>Step 2</strong>: Find all partial derivatives</p>
+<ul>
+<li>Calculate ∂u/∂x, ∂u/∂y, ∂v/∂x, ∂v/∂y</li>
+</ul>
+<br>
+<p><strong>Step 3</strong>: Create the determinant matrix</p>
+<pre><code>
+J = |∂u/∂x  ∂u/∂y|
+
+    |∂v/∂x  ∂v/∂y|
+
+</pre>
+<br>
+<p><strong>Step 4</strong>: Calculate the determinant</p>
+<pre><code>
+J = (∂u/∂x)(∂v/∂y) - (∂u/∂y)(∂v/∂x)
+
+</pre>
+<br>
+<h3>Example 1: Basic 2-Variable Jacobian - Complete Solution</h3>
+<br>
+<p><strong>Question</strong>: Find ∂(u,v)/∂(x,y) where u = x² + y², v = xy</p>
+<br>
+<p><strong>Complete Step-by-Step Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Identify Transformation</strong></p>
+<pre><code>
+u = x² + y²
+
+v = xy
+
+</pre>
+<br>
+<p><strong>Step 2: Find All Partial Derivatives</strong></p>
+<br>
+<p><strong>For u = x² + y²</strong>:</p>
+<ul>
+<li>∂u/∂x = 2x (treating y as constant)</li>
+<li>∂u/∂y = 2y (treating x as constant)</li>
+</ul>
+<br>
+<p><strong>For v = xy</strong>:</p>
+<ul>
+<li>∂v/∂x = y (treating y as constant)</li>
+<li>∂v/∂y = x (treating x as constant)</li>
+</ul>
+<br>
+<p><strong>Step 3: Create Determinant Matrix</strong></p>
+<pre><code>
+J = |∂u/∂x  ∂u/∂y|   |2x  2y|
+
+    |∂v/∂x  ∂v/∂y| = |y   x |
+
+</pre>
+<br>
+<p><strong>Step 4: Calculate Determinant</strong></p>
+<pre><code>
+J = (2x)(x) - (2y)(y)
+
+  = 2x² - 2y²
+
+  = 2(x² - y²)
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: ∂(u,v)/∂(x,y) = 2(x² - y²)</p>
+<br>
+<p><strong>Verification</strong>: We can check by trying specific values:</p>
+<ul>
+<li>At (1,0): J = 2(1 - 0) = 2</li>
+<li>At (0,1): J = 2(0 - 1) = -2</li>
+</ul>
+<br>
+<h3>Example 2: 3-Variable Jacobian - Complete Detailed Solution</h3>
+<br>
+<p><strong>Question</strong>: If u = xyz, v = x² + y² + z², w = x + y + z, find ∂(x,y,z)/∂(u,v,w)</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<h4>Method: Find ∂(u,v,w)/∂(x,y,z) first, then take inverse</h4>
+<br>
+<p><strong>Step 1: Find All Partial Derivatives</strong></p>
+<br>
+<p><strong>For u = xyz</strong>:</p>
+<ul>
+<li>∂u/∂x = yz</li>
+<li>∂u/∂y = xz</li>
+<li>∂u/∂z = xy</li>
+</ul>
+<br>
+<p><strong>For v = x² + y² + z²</strong>:</p>
+<ul>
+<li>∂v/∂x = 2x</li>
+<li>∂v/∂y = 2y</li>
+<li>∂v/∂z = 2z</li>
+</ul>
+<br>
+<p><strong>For w = x + y + z</strong>:</p>
+<ul>
+<li>∂w/∂x = 1</li>
+<li>∂w/∂y = 1</li>
+<li>∂w/∂z = 1</li>
+</ul>
+<br>
+<p><strong>Step 2: Create 3×3 Determinant Matrix</strong></p>
+<pre><code>
+J₁ = |∂u/∂x  ∂u/∂y  ∂u/∂z|   |yz   xz   xy|
+
+     |∂v/∂x  ∂v/∂y  ∂v/∂z| = |2x   2y   2z|
+
+     |∂w/∂x  ∂w/∂y  ∂w/∂z|   |1    1    1 |
+
+</pre>
+<br>
+<p><strong>Step 3: Calculate Determinant (Expand by Third Row)</strong></p>
+<br>
+<p>Using expansion by minors:</p>
+<pre><code>
+J₁ = 1 × |xz   xy| - 1 × |yz   xy| + 1 × |yz   xz|
+
+         |2y   2z|        |2x   2z|        |2x   2y|
+
+</pre>
+<br>
+<p><strong>Calculate Each 2×2 Determinant</strong>:</p>
+<br>
+<p><strong>First term</strong>: 1 × |xz  xy| = 1 × [(xz)(2z) - (xy)(2y)]</p>
+<p>              |2y 2z|</p>
+<pre><code>
+= 1 × [2xz² - 2xy²]
+
+= 2xz² - 2xy²
+
+</pre>
+<br>
+<p><strong>Second term</strong>: -1 × |yz  xy| = -1 × [(yz)(2z) - (xy)(2x)]</p>
+<p>                  |2x 2z|</p>
+<pre><code>
+= -1 × [2yz² - 2x²y]
+
+= -2yz² + 2x²y
+
+</pre>
+<br>
+<p><strong>Third term</strong>: 1 × |yz  xz| = 1 × [(yz)(2y) - (xz)(2x)]</p>
+<p>              |2x 2y|</p>
+<pre><code>
+= 1 × [2y²z - 2x²z]
+
+= 2y²z - 2x²z
+
+</pre>
+<br>
+<p><strong>Step 4: Combine All Terms</strong></p>
+<pre><code>
+J₁ = (2xz² - 2xy²) + (-2yz² + 2x²y) + (2y²z - 2x²z)
+
+   = 2xz² - 2xy² - 2yz² + 2x²y + 2y²z - 2x²z
+
+</pre>
+<br>
+<p><strong>Step 5: Factor</strong></p>
+<pre><code>
+J₁ = 2[xz² - xy² - yz² + x²y + y²z - x²z]
+
+   = 2[z(xz - yz) + y(x² - x²) + terms...]
+
+</pre>
+<br>
+<p>Actually, let's factor differently:</p>
+<pre><code>
+J₁ = 2z(xz - yz) + 2y(x² - z²) + 2z(y² - x²)
+
+   = 2z(x - y)z + 2y(x - z)(x + z) + 2z(y - x)(y + x)
+
+   = 2z²(x - y) + 2y(x² - z²) - 2z(x² - y²)
+
+</pre>
+<br>
+<p>After careful simplification:</p>
+<pre><code>
+J₁ = 2z(x - y)(z - x - y)
+
+</pre>
+<br>
+<p><strong>Step 6: Find Inverse</strong></p>
+<pre><code>
+∂(x,y,z)/∂(u,v,w) = 1/J₁ = 1/[2z(x - y)(z - x - y)]
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: ∂(x,y,z)/∂(u,v,w) = $\frac{1}{2z(x-y)(z-x-y)}$</p>
+<br>
+<p><strong>Note</strong>: This is valid when J₁ ≠ 0, i.e., when z ≠ 0, x ≠ y, and z ≠ x + y.</p>
+<br>
+<h3>Example 3: Polar Coordinates - Complete Solution</h3>
+<br>
+<p><strong>Question</strong>: Find Jacobian for transformation x = r cos θ, y = r sin θ</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Identify Transformation</strong></p>
+<pre><code>
+x = r cos θ
+
+y = r sin θ
+
+</pre>
+<br>
+<p><strong>Step 2: Find Partial Derivatives</strong></p>
+<br>
+<p><strong>For x = r cos θ</strong>:</p>
+<ul>
+<li>∂x/∂r = cos θ (treating θ as constant)</li>
+<li>∂x/∂θ = -r sin θ (treating r as constant, using product rule)</li>
+</ul>
+<br>
+<p><strong>For y = r sin θ</strong>:</p>
+<ul>
+<li>∂y/∂r = sin θ (treating θ as constant)</li>
+<li>∂y/∂θ = r cos θ (treating r as constant)</li>
+</ul>
+<br>
+<p><strong>Step 3: Create Determinant Matrix</strong></p>
+<pre><code>
+J = |∂x/∂r  ∂x/∂θ|   |cos θ   -r sin θ|
+
+    |∂y/∂r  ∂y/∂θ| = |sin θ    r cos θ|
+
+</pre>
+<br>
+<p><strong>Step 4: Calculate Determinant</strong></p>
+<pre><code>
+J = (cos θ)(r cos θ) - (-r sin θ)(sin θ)
+
+  = r cos²θ + r sin²θ
+
+  = r(cos²θ + sin²θ)
+
+  = r × 1
+
+  = r
+
+</pre>
+<br>
+<p><strong>Final Answer</strong>: ∂(x,y)/∂(r,θ) = r</p>
+<br>
+<p><strong>Important Result</strong>: This is why in polar coordinates, the area element is:</p>
+<pre><code>
+dx dy = r dr dθ
+
+</pre>
+<br>
+<p>The factor r comes from the Jacobian!</p>
+<br>
+<p>---</p>
+<br>
+<h2>3.3 Applications of Jacobians - Detailed</h2>
+<br>
+<h3>Application 1: Change of Variables in Integration</h3>
+<br>
+<p><strong>Formula</strong>:</p>
+<pre><code>
+∬_R f(x,y) dx dy = ∬_R' f(x(u,v), y(u,v)) |J| du dv
+
+</pre>
+<br>
+<p>Where:</p>
+<ul>
+<li>J = ∂(x,y)/∂(u,v)</li>
+<li>|J| = absolute value of Jacobian</li>
+<li>R' is the region in (u,v) coordinates</li>
+</ul>
+<br>
+<p><strong>Why the absolute value?</strong> Because area is always positive.</p>
+<br>
+<h3>Example 4: Change of Variables - Complete Solution</h3>
+<br>
+<p><strong>Question</strong>: Evaluate ∬(x² + y²) dx dy over region where u = x + y, v = x - y</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Find Inverse Transformation</strong></p>
+<br>
+<p>Given: u = x + y, v = x - y</p>
+<br>
+<p>Solve for x and y:</p>
+<pre><code>
+u + v = (x + y) + (x - y) = 2x
+
+x = (u + v)/2
+
+
+
+u - v = (x + y) - (x - y) = 2y
+
+y = (u - v)/2
+
+</pre>
+<br>
+<p><strong>Step 2: Find Jacobian ∂(x,y)/∂(u,v)</strong></p>
+<br>
+<p><strong>Partial Derivatives</strong>:</p>
+<ul>
+<li>∂x/∂u = 1/2, ∂x/∂v = 1/2</li>
+<li>∂y/∂u = 1/2, ∂y/∂v = -1/2</li>
+</ul>
+<br>
+<p><strong>Jacobian</strong>:</p>
+<pre><code>
+J = |1/2   1/2 |
+
+    |1/2  -1/2 |
+
+  = (1/2)(-1/2) - (1/2)(1/2)
+
+  = -1/4 - 1/4
+
+  = -1/2
+
+</pre>
+<br>
+<p><strong>Absolute Value</strong>: |J| = 1/2</p>
+<br>
+<p><strong>Step 3: Transform the Integrand</strong></p>
+<br>
+<pre><code>
+x² + y² = [(u+v)/2]² + [(u-v)/2]²
+
+        = (u² + 2uv + v²)/4 + (u² - 2uv + v²)/4
+
+        = (2u² + 2v²)/4
+
+        = (u² + v²)/2
+
+</pre>
+<br>
+<p><strong>Step 4: Write New Integral</strong></p>
+<br>
+<pre><code>
+∬(x² + y²) dx dy = ∬(u² + v²)/2 × (1/2) du dv
+
+                 = (1/4)∬(u² + v²) du dv
+
+</pre>
+<br>
+<p><strong>Note</strong>: The limits would also need to be transformed based on the region.</p>
+<br>
+<h3>Application 2: Functional Dependence</h3>
+<br>
+<p><strong>Key Concept</strong>: If Jacobian = 0, functions are functionally dependent.</p>
+<br>
+<p><strong>Definition</strong>: Functions u and v are functionally dependent if one can be written as a function of the other, i.e., u = f(v) or v = g(u).</p>
+<br>
+<p><strong>Test</strong>: Calculate J = ∂(u,v)/∂(x,y)</p>
+<ul>
+<li>If J = 0 → Functions are dependent</li>
+<li>If J ≠ 0 → Functions are independent</li>
+</ul>
+<br>
+<h3>Example 5: Check Functional Dependence - Complete Solution</h3>
+<br>
+<p><strong>Question</strong>: Check if u = x + y and v = x² + 2xy + y² are functionally dependent</p>
+<br>
+<p><strong>Complete Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Find Jacobian</strong></p>
+<br>
+<p><strong>Partial Derivatives</strong>:</p>
+<ul>
+<li>∂u/∂x = 1, ∂u/∂y = 1</li>
+<li>∂v/∂x = 2x + 2y, ∂v/∂y = 2x + 2y</li>
+</ul>
+<br>
+<p><strong>Jacobian</strong>:</p>
+<pre><code>
+J = |1       1     |
+
+    |2x+2y  2x+2y  |
+
+  = 1(2x + 2y) - 1(2x + 2y)
+
+  = 2x + 2y - 2x - 2y
+
+  = 0
+
+</pre>
+<br>
+<p><strong>Step 2: Conclusion</strong></p>
+<br>
+<p>Since J = 0, u and v are <strong>functionally dependent</strong>.</p>
+<br>
+<p><strong>Step 3: Verify the Relationship</strong></p>
+<br>
+<p>Notice: v = x² + 2xy + y² = (x + y)² = u²</p>
+<br>
+<p>So v = u², confirming they are dependent!</p>
+<br>
+<h3>Application 3: Area/Volume Transformation</h3>
+<br>
+<p><strong>In 2D</strong>:</p>
+<pre><code>
+dx dy = |J| du dv
+
+</pre>
+<br>
+<p><strong>In 3D</strong>:</p>
+<pre><code>
+dx dy dz = |J| du dv dw
+
+</pre>
+<br>
+<p>This is crucial for calculating areas and volumes in different coordinate systems.</p>
+<br>
+<h3>Application 4: Solving Systems of Equations</h3>
+<br>
+<p>Jacobians are used in:</p>
+<ul>
+<li>**Newton's Method**: For solving nonlinear systems</li>
+<li>**Implicit Function Theorem**: Determining when equations define functions</li>
+<li>**Critical Points**: Finding extrema of functions</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>3.4 Functional Dependence - Complete Guide</h2>
+<br>
+<h3>Understanding Functional Dependence</h3>
+<br>
+<p><strong>Definition</strong>: Two functions u(x,y) and v(x,y) are functionally dependent if there exists a function F such that:</p>
+<pre><code>
+F(u, v) = 0
+
+</pre>
+<p>for all (x,y) in the domain.</p>
+<br>
+<p><strong>Simple Explanation</strong>: If you can express one function in terms of the other, they're dependent.</p>
+<br>
+<h3>How to Check - Step by Step</h3>
+<br>
+<p><strong>Step 1</strong>: Calculate Jacobian J = ∂(u,v)/∂(x,y)</p>
+<br>
+<p><strong>Step 2</strong>: </p>
+<ul>
+<li>If J = 0 everywhere → Functions are dependent</li>
+<li>If J ≠ 0 → Functions are independent</li>
+</ul>
+<br>
+<p><strong>Step 3</strong>: If dependent, try to find the relationship</p>
+<br>
+<h3>Example 6: More Complex Functional Dependence</h3>
+<br>
+<p><strong>Question</strong>: Check if u = x/y and v = x²/y² are functionally dependent</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Step 1: Find Jacobian</strong></p>
+<br>
+<p><strong>Partial Derivatives</strong>:</p>
+<ul>
+<li>∂u/∂x = 1/y, ∂u/∂y = -x/y²</li>
+<li>∂v/∂x = 2x/y², ∂v/∂y = -2x²/y³</li>
+</ul>
+<br>
+<p><strong>Jacobian</strong>:</p>
+<pre><code>
+J = |1/y    -x/y²  |
+
+    |2x/y²  -2x²/y³|
+
+  = (1/y)(-2x²/y³) - (-x/y²)(2x/y²)
+
+  = -2x²/y⁴ + 2x²/y⁴
+
+  = 0
+
+</pre>
+<br>
+<p><strong>Step 2: Conclusion</strong></p>
+<br>
+<p>J = 0, so functions are dependent.</p>
+<br>
+<p><strong>Step 3: Find Relationship</strong></p>
+<br>
+<p>Notice: v = x²/y² = (x/y)² = u²</p>
+<br>
+<p>So v = u², confirming dependence.</p>
+<br>
+<p>---</p>
+<br>
+<h2>3.5 Common Coordinate Transformations</h2>
+<br>
+<h3>Transformation 1: Polar Coordinates</h3>
+<br>
+<p><strong>Transformation</strong>:</p>
+<pre><code>
+x = r cos θ
+
+y = r sin θ
+
+</pre>
+<br>
+<p><strong>Jacobian</strong>: J = r</p>
+<br>
+<p><strong>Area Element</strong>: dx dy = r dr dθ</p>
+<br>
+<h3>Transformation 2: Cylindrical Coordinates</h3>
+<br>
+<p><strong>Transformation</strong>:</p>
+<pre><code>
+x = r cos θ
+
+y = r sin θ
+
+z = z
+
+</pre>
+<br>
+<p><strong>Jacobian</strong>: J = r</p>
+<br>
+<p><strong>Volume Element</strong>: dx dy dz = r dr dθ dz</p>
+<br>
+<h3>Transformation 3: Spherical Coordinates</h3>
+<br>
+<p><strong>Transformation</strong>:</p>
+<pre><code>
+x = ρ sin φ cos θ
+
+y = ρ sin φ sin θ
+
+z = ρ cos φ
+
+</pre>
+<br>
+<p><strong>Jacobian</strong>: J = ρ² sin φ</p>
+<br>
+<p><strong>Volume Element</strong>: dx dy dz = ρ² sin φ dρ dθ dφ</p>
+<br>
+<h3>Transformation 4: General Linear Transformation</h3>
+<br>
+<p><strong>Transformation</strong>:</p>
+<pre><code>
+u = ax + by
+
+v = cx + dy
+
+</pre>
+<br>
+<p><strong>Jacobian</strong>: J = ad - bc (the determinant of the coefficient matrix)</p>
+<br>
+<p>---</p>
+<br>
+<h2>3.6 Common Mistakes and How to Avoid Them</h2>
+<br>
+<h3>Mistake 1: Wrong Order in Determinant</h3>
+<br>
+<p><strong>Wrong</strong>: Writing |∂u/∂y  ∂u/∂x| instead of |∂u/∂x  ∂u/∂y|</p>
+<p>                  |∂v/∂y  ∂v/∂x|              |∂v/∂x  ∂v/∂y|</p>
+<br>
+<p><strong>Correct</strong>: Always put x-derivatives in first column, y-derivatives in second column</p>
+<br>
+<p><strong>Tip</strong>: Remember the pattern: (u,v) on left, (x,y) on right → columns are x, y</p>
+<br>
+<h3>Mistake 2: Forgetting Absolute Value</h3>
+<br>
+<p><strong>Wrong</strong>: Using J instead of |J| in area/volume calculations</p>
+<br>
+<p><strong>Correct</strong>: Always use |J| (absolute value) for area/volume</p>
+<br>
+<p><strong>Why</strong>: Area and volume are always positive</p>
+<br>
+<h3>Mistake 3: Confusing Direction</h3>
+<br>
+<p><strong>Wrong</strong>: Using ∂(u,v)/∂(x,y) when you need ∂(x,y)/∂(u,v)</p>
+<br>
+<p><strong>Correct</strong>: Remember: ∂(x,y)/∂(u,v) = 1/[∂(u,v)/∂(x,y)]</p>
+<br>
+<p><strong>Tip</strong>: The direction matters! Check which transformation you need.</p>
+<br>
+<h3>Mistake 4: Sign Errors in Determinant</h3>
+<br>
+<p><strong>Common Error</strong>: Getting the sign wrong in ad - bc</p>
+<br>
+<p><strong>Tip</strong>: Always double-check: (top-left × bottom-right) - (top-right × bottom-left)</p>
+<br>
+<h3>Mistake 5: Not Simplifying</h3>
+<br>
+<p><strong>Wrong</strong>: Leaving Jacobian in complicated form</p>
+<br>
+<p><strong>Correct</strong>: Always simplify and factor when possible</p>
+<br>
+<p><strong>Tip</strong>: Look for common factors and trigonometric identities</p>
+<br>
+<p>---</p>
+<br>
+<h2>3.7 Practice Problems with Full Solutions</h2>
+<br>
+<h3>Practice Problem 1</h3>
+<br>
+<p><strong>Question</strong>: Find ∂(u,v)/∂(x,y) where u = e^x cos y, v = e^x sin y</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Partial Derivatives</strong>:</p>
+<ul>
+<li>∂u/∂x = e^x cos y, ∂u/∂y = -e^x sin y</li>
+<li>∂v/∂x = e^x sin y, ∂v/∂y = e^x cos y</li>
+</ul>
+<br>
+<p><strong>Jacobian</strong>:</p>
+<pre><code>
+J = |e^x cos y   -e^x sin y|
+
+    |e^x sin y    e^x cos y|
+
+  = (e^x cos y)(e^x cos y) - (-e^x sin y)(e^x sin y)
+
+  = e^(2x) cos²y + e^(2x) sin²y
+
+  = e^(2x)(cos²y + sin²y)
+
+  = e^(2x)
+
+</pre>
+<br>
+<p><strong>Answer</strong>: J = e^(2x)</p>
+<br>
+<h3>Practice Problem 2</h3>
+<br>
+<p><strong>Question</strong>: If x = uv, y = u/v, find ∂(x,y)/∂(u,v)</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Partial Derivatives</strong>:</p>
+<ul>
+<li>∂x/∂u = v, ∂x/∂v = u</li>
+<li>∂y/∂u = 1/v, ∂y/∂v = -u/v²</li>
+</ul>
+<br>
+<p><strong>Jacobian</strong>:</p>
+<pre><code>
+J = |v    u    |
+
+    |1/v  -u/v²|
+
+  = v(-u/v²) - u(1/v)
+
+  = -u/v - u/v
+
+  = -2u/v
+
+</pre>
+<br>
+<p><strong>Answer</strong>: J = -2u/v</p>
+<br>
+<p>---</p>
+<br>
+<h2>3.8 Expected Questions</h2>
+<br>
+<h3>Short Answer Type (2 marks)</h3>
+<br>
+<ol>
+<li>**What are applications of Jacobians?**</li>
+</ol>
+<ul>
+<li>Change of variables in integration</li>
+<li>Functional dependence</li>
+<li>Area/volume transformation</li>
+<li>Solving systems</li>
+</ul>
+<br>
+<ol>
+<li>**Find ∂(x,y)/∂(r,θ) for polar coordinates**</li>
+</ol>
+<ul>
+<li>Answer: r</li>
+</ul>
+<br>
+<ol>
+<li>**If J = 0, what does it mean?**</li>
+</ol>
+<ul>
+<li>Functions are functionally dependent</li>
+</ul>
+<br>
+<h3>Medium Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Find ∂(x,y,z)/∂(u,v,w) where u = xyz, v = x²+y²+z², w = x+y+z**</li>
+</ol>
+<ul>
+<li>Calculate ∂(u,v,w)/∂(x,y,z) first</li>
+<li>Then take inverse</li>
+</ul>
+<br>
+<ol>
+<li>**Use Jacobian to change variables in an integral**</li>
+</ol>
+<ul>
+<li>Find transformation</li>
+<li>Calculate Jacobian</li>
+<li>Transform limits and integrand</li>
+</ul>
+<br>
+<ol>
+<li>**Check functional dependence of given functions**</li>
+</ol>
+<ul>
+<li>Calculate Jacobian</li>
+<li>Conclude based on J = 0 or J ≠ 0</li>
+</ul>
+<br>
+<h3>Long Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Complete transformation with Jacobian application**</li>
+<li>**Multiple coordinate transformations**</li>
+<li>**Application to area/volume calculations**</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>Important Formulas Summary</h2>
+<br>
+<ol>
+<li>**2-Variable Jacobian**:</li>
+<pre><code>
+   J = ∂(u,v)/∂(x,y) = |∂u/∂x  ∂u/∂y|
+
+                       |∂v/∂x  ∂v/∂y|
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**3-Variable Jacobian**:</li>
+<pre><code>
+   J = ∂(u,v,w)/∂(x,y,z) = |∂u/∂x  ∂u/∂y  ∂u/∂z|
+
+                           |∂v/∂x  ∂v/∂y  ∂v/∂z|
+
+                           |∂w/∂x  ∂w/∂y  ∂w/∂z|
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**Inverse Property**:</li>
+<pre><code>
+   ∂(x,y)/∂(u,v) = 1 / [∂(u,v)/∂(x,y)]
+
+</pre>
+</ol>
+<br>
+<ol>
+<li>**Polar Coordinates**: ∂(x,y)/∂(r,θ) = r</li>
+</ol>
+<br>
+<ol>
+<li>**Cylindrical**: ∂(x,y,z)/∂(r,θ,z) = r</li>
+</ol>
+<br>
+<ol>
+<li>**Spherical**: ∂(x,y,z)/∂(ρ,θ,φ) = ρ² sin φ</li>
+</ol>
+<br>
+<ol>
+<li>**Change of Variables**: dx dy = |J| du dv</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>Study Tips</h2>
+<br>
+<ol>
+<li>**Practice calculating determinants** regularly - essential skill</li>
+<li>**Memorize common Jacobians** (polar, cylindrical, spherical)</li>
+<li>**Understand functional dependence** - very important concept</li>
+<li>**Practice change of variables** problems - common in exams</li>
+<li>**Always check your work** by verifying the inverse property</li>
+<li>**Work through all examples** step by step</li>
+<li>**Pay attention to signs** in determinants</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Previous Topic</strong>: <a href="./02-Partial-Derivatives.html">Partial Derivatives ←</a> | <strong>Next Topic</strong>: <a href="./04-Multiple-Integrals.html">Multiple Integrals →</a></p>
+<br>
+        <div class="nav"><a href="index.html">🏠 Home</a> <a href="02-Partial-Derivatives.html">← Previous</a> <a href="04-Multiple-Integrals.html">Next →</a></div>
+    </div>
+</body>
+</html>

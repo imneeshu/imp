@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curve Tracing - Engineering Mathematics 1</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; margin-bottom: 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h2 { color: #495057; margin: 30px 0 15px 0; }
+        h3 { color: #667eea; margin: 25px 0 10px 0; }
+        h4 { color: #6c757d; margin: 20px 0 10px 0; }
+        p { margin: 15px 0; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 8px 0; }
+        .formula-box {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .example-box {
+            background: #e7f3ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 5px;
+        }
+        .steps-box {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .nav {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .MathJax { font-size: 1.1em !important; }
+        strong { color: #495057; }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>6. Curve Tracing - Complete Guide</h1>
+<br>
+<h2>📌 Table of Contents</h2>
+<ul>
+<li>[6.1 How to Trace a Curve](#61-how-to-trace-a-curve)</li>
+<li>[6.2 Step-by-Step Method](#62-step-by-step-method)</li>
+<li>[6.3 Example from Exam Paper](#63-example-from-exam-paper)</li>
+<li>[Expected Questions](#expected-questions)</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>6.1 How to Trace a Curve</h2>
+<br>
+<h3>Simple Explanation</h3>
+<br>
+<p><strong>Curve tracing</strong> means drawing the graph of an equation by analyzing its properties. Instead of plotting many points, we use mathematical analysis to understand the curve's behavior.</p>
+<br>
+<h3>Why Trace Curves?</h3>
+<br>
+<ul>
+<li>Understand the shape of the curve</li>
+<li>Find important points (intersections, turning points)</li>
+<li>Identify asymptotes and behavior at infinity</li>
+<li>Essential for solving many calculus problems</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>6.2 Step-by-Step Method</h2>
+<br>
+<p>Follow these steps in order:</p>
+<br>
+<h3>Step 1: Symmetry</h3>
+<br>
+<p>Check if the curve is symmetric about:</p>
+<ul>
+<li>**x-axis**: Replace y by -y, equation remains same</li>
+<li>**y-axis**: Replace x by -x, equation remains same</li>
+<li>**Origin**: Replace x by -x and y by -y, equation remains same</li>
+<li>**Line y = x**: Replace x by y and y by x, equation remains same</li>
+</ul>
+<br>
+<p><strong>Example</strong>: y² = x is symmetric about x-axis (replacing y by -y gives same equation)</p>
+<br>
+<h3>Step 2: Origin</h3>
+<br>
+<p>Check if curve passes through origin (0,0):</p>
+<ul>
+<li>Substitute x = 0, y = 0</li>
+<li>If equation is satisfied → passes through origin</li>
+</ul>
+<br>
+<h3>Step 3: Intercepts</h3>
+<br>
+<p><strong>x-intercepts</strong>: Put y = 0, solve for x</p>
+<p><strong>y-intercepts</strong>: Put x = 0, solve for y</p>
+<br>
+<h3>Step 4: Asymptotes</h3>
+<br>
+<p><strong>Vertical Asymptotes</strong>: </p>
+<ul>
+<li>Find values of x where y → ±∞</li>
+<li>Usually where denominator = 0</li>
+</ul>
+<br>
+<p><strong>Horizontal Asymptotes</strong>:</p>
+<ul>
+<li>Find lim(x→∞) y and lim(x→-∞) y</li>
+</ul>
+<br>
+<p><strong>Oblique Asymptotes</strong>:</p>
+<ul>
+<li>If degree of numerator > degree of denominator by 1</li>
+</ul>
+<br>
+<h3>Step 5: Critical Points</h3>
+<br>
+<p>Find:</p>
+<ul>
+<li>Points where dy/dx = 0 (maxima/minima)</li>
+<li>Points where dy/dx = ∞ (vertical tangents)</li>
+</ul>
+<br>
+<h3>Step 6: Region of Existence</h3>
+<br>
+<p>Determine where the curve exists (real values):</p>
+<ul>
+<li>For y² = f(x), need f(x) ≥ 0</li>
+<li>For other forms, check domain restrictions</li>
+</ul>
+<br>
+<h3>Step 7: Behavior at Infinity</h3>
+<br>
+<p>Check what happens as x → ±∞ and y → ±∞</p>
+<br>
+<h3>Step 8: Plot the Curve</h3>
+<br>
+<p>Mark all important points and draw smooth curve</p>
+<br>
+<p>---</p>
+<br>
+<h2>6.3 Example from Exam Paper</h2>
+<br>
+<h3>Example: Trace the Curve y²(a + x) = x²(3a - x)</h3>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<h4>Step 1: Symmetry</h4>
+<br>
+<p>Replace y by -y:</p>
+<pre><code>
+(-y)²(a + x) = x²(3a - x)
+
+y²(a + x) = x²(3a - x)
+
+</pre>
+<br>
+<p>Equation remains same → <strong>Symmetric about x-axis</strong> ✓</p>
+<br>
+<p>Replace x by -x:</p>
+<pre><code>
+y²(a - x) = (-x)²(3a + x)
+
+y²(a - x) = x²(3a + x)
+
+</pre>
+<br>
+<p>Equation changes → <strong>Not symmetric about y-axis</strong></p>
+<br>
+<h4>Step 2: Origin</h4>
+<br>
+<p>Put x = 0, y = 0:</p>
+<pre><code>
+0²(a + 0) = 0²(3a - 0)
+
+0 = 0 ✓
+
+</pre>
+<br>
+<p><strong>Curve passes through origin</strong> ✓</p>
+<br>
+<h4>Step 3: Intercepts</h4>
+<br>
+<p><strong>x-intercepts</strong> (y = 0):</p>
+<pre><code>
+0 = x²(3a - x)
+
+x = 0 or x = 3a
+
+</pre>
+<br>
+<p>So curve cuts x-axis at <strong>(0, 0)</strong> and <strong>(3a, 0)</strong></p>
+<br>
+<p><strong>y-intercepts</strong> (x = 0):</p>
+<pre><code>
+y²(a + 0) = 0²(3a - 0)
+
+a y² = 0
+
+y = 0
+
+</pre>
+<br>
+<p>So curve cuts y-axis only at <strong>(0, 0)</strong></p>
+<br>
+<h4>Step 4: Asymptotes</h4>
+<br>
+<p><strong>Vertical Asymptotes</strong>:</p>
+<p>Set denominator terms = 0</p>
+<p>From equation: y²(a + x) = x²(3a - x)</p>
+<br>
+<p>For y to be real, we need the equation to be valid. Let's check:</p>
+<ul>
+<li>If a + x = 0, i.e., x = -a, then LHS = 0, RHS = (-a)²(3a + a) = 4a³</li>
+<li>This gives 0 = 4a³, which is false unless a = 0</li>
+</ul>
+<br>
+<p>But if we rearrange: y² = x²(3a - x)/(a + x)</p>
+<br>
+<p>For x = -a, denominator = 0 → <strong>x = -a is a vertical asymptote</strong></p>
+<br>
+<p><strong>Horizontal Asymptotes</strong>:</p>
+<p>As x → ∞:</p>
+<pre><code>
+y² = x²(3a - x)/(a + x) ≈ x²(-x)/x = -x³
+
+</pre>
+<br>
+<p>This doesn't approach a finite limit → <strong>No horizontal asymptote</strong></p>
+<br>
+<h4>Step 5: Critical Points</h4>
+<br>
+<p>Differentiate implicitly:</p>
+<pre><code>
+2y(dy/dx)(a + x) + y²(1) = 2x(3a - x) + x²(-1)
+
+2y(dy/dx)(a + x) + y² = 6ax - 2x² - x²
+
+2y(dy/dx)(a + x) = 6ax - 3x² - y²
+
+</pre>
+<br>
+<p>At turning points, dy/dx = 0 (if y ≠ 0):</p>
+<pre><code>
+y² = 6ax - 3x²
+
+</pre>
+<br>
+<p>Substitute back into original equation to find points.</p>
+<br>
+<h4>Step 6: Region of Existence</h4>
+<br>
+<p>From y² = x²(3a - x)/(a + x)</p>
+<br>
+<p>For y to be real, we need:</p>
+<pre><code>
+x²(3a - x)/(a + x) ≥ 0
+
+</pre>
+<br>
+<p><strong>Case 1</strong>: If a > 0</p>
+<ul>
+<li>Need (3a - x) and (a + x) to have same sign</li>
+<li>x² is always ≥ 0</li>
+</ul>
+<br>
+<p><strong>Analysis</strong>:</p>
+<ul>
+<li>If x > 3a: (3a - x) < 0, (a + x) > 0 → Negative</li>
+<li>If -a < x < 3a: (3a - x) > 0, (a + x) > 0 → Positive ✓</li>
+<li>If x < -a: (3a - x) > 0, (a + x) < 0 → Negative</li>
+</ul>
+<br>
+<p><strong>Region</strong>: -a < x ≤ 3a (and x ≠ -a)</p>
+<br>
+<p><strong>Case 2</strong>: If a < 0</p>
+<ul>
+<li>Similar analysis needed</li>
+</ul>
+<br>
+<h4>Step 7: Behavior at Infinity</h4>
+<br>
+<p>As x → 3a (from left):</p>
+<pre><code>
+y² → (3a)²(0)/(4a) = 0
+
+y → 0
+
+</pre>
+<br>
+<p>As x → -a (from right):</p>
+<pre><code>
+y² → a²(4a)/(small positive) → large
+
+y → ±∞
+
+</pre>
+<br>
+<h4>Step 8: Plot the Curve</h4>
+<br>
+<p>Based on analysis:</p>
+<ol>
+<li>Curve passes through origin</li>
+<li>Cuts x-axis at (3a, 0)</li>
+<li>Has vertical asymptote at x = -a</li>
+<li>Symmetric about x-axis</li>
+<li>Exists in region -a < x ≤ 3a</li>
+<li>As x → -a⁺, y → ±∞</li>
+<li>As x → 3a⁻, y → 0</li>
+</ol>
+<br>
+<p><strong>Shape</strong>: The curve looks like a loop starting from origin, going to infinity near x = -a, and coming back to cut x-axis at x = 3a.</p>
+<br>
+<p>---</p>
+<br>
+<h2>Expected Questions</h2>
+<br>
+<h3>Short Answer Type (2 marks)</h3>
+<br>
+<ol>
+<li>**What is curve tracing?**</li>
+</ol>
+<ul>
+<li>Method to draw graph by analyzing properties</li>
+</ul>
+<br>
+<ol>
+<li>**How to check symmetry about x-axis?**</li>
+</ol>
+<ul>
+<li>Replace y by -y, check if equation remains same</li>
+</ul>
+<br>
+<ol>
+<li>**What are asymptotes?**</li>
+</ol>
+<ul>
+<li>Lines that curve approaches but never touches</li>
+</ul>
+<br>
+<h3>Medium Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Trace the curve y²(a + x) = x²(3a - x)**</li>
+</ol>
+<ul>
+<li>Follow all 8 steps</li>
+<li>Draw the curve</li>
+</ul>
+<br>
+<ol>
+<li>**Trace the curve y² = x³/(a - x)**</li>
+</ol>
+<ul>
+<li>Complete analysis</li>
+<li>Plot</li>
+</ul>
+<br>
+<ol>
+<li>**Trace polar curves like r = a(1 + cos θ)**</li>
+</ol>
+<ul>
+<li>Convert to Cartesian or trace in polar</li>
+</ul>
+<br>
+<h3>Long Answer Type (7 marks)</h3>
+<br>
+<ol>
+<li>**Complete curve tracing with all details**</li>
+<li>**Trace curves with parameters**</li>
+<li>**Application to area/volume problems**</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>Important Points to Remember</h2>
+<br>
+<ol>
+<li>**Always check symmetry first** - saves time</li>
+<li>**Find all intercepts** - important points</li>
+<li>**Identify asymptotes** - shows behavior</li>
+<li>**Determine region of existence** - where curve is real</li>
+<li>**Mark critical points** - turning points</li>
+<li>**Check behavior at boundaries** - as variables → ±∞</li>
+<li>**Draw smooth curve** - connect all information</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<h2>Common Curve Types</h2>
+<br>
+<h3>1. Parabola: y² = 4ax</h3>
+<ul>
+<li>Symmetric about x-axis</li>
+<li>Focus at (a, 0)</li>
+</ul>
+<br>
+<h3>2. Ellipse: x²/a² + y²/b² = 1</h3>
+<ul>
+<li>Symmetric about both axes</li>
+<li>Bounded curve</li>
+</ul>
+<br>
+<h3>3. Hyperbola: x²/a² - y²/b² = 1</h3>
+<ul>
+<li>Symmetric about both axes</li>
+<li>Has asymptotes</li>
+</ul>
+<br>
+<h3>4. Cardioid: r = a(1 + cos θ)</h3>
+<ul>
+<li>Heart-shaped curve</li>
+<li>In polar coordinates</li>
+</ul>
+<br>
+<p>---</p>
+<br>
+<h2>6.4 Common Mistakes and How to Avoid Them</h2>
+<br>
+<h3>Mistake 1: Not Checking All Types of Symmetry</h3>
+<br>
+<p><strong>Wrong</strong>: Only checking x-axis symmetry</p>
+<br>
+<p><strong>Correct</strong>: Check x-axis, y-axis, origin, and line y = x</p>
+<br>
+<p><strong>Tip</strong>: Systematic approach saves time</p>
+<br>
+<h3>Mistake 2: Missing Asymptotes</h3>
+<br>
+<p><strong>Wrong</strong>: Only finding vertical asymptotes</p>
+<br>
+<p><strong>Correct</strong>: Check for vertical, horizontal, and oblique asymptotes</p>
+<br>
+<p><strong>Tip</strong>: Check limits as x → ±∞</p>
+<br>
+<h3>Mistake 3: Incorrect Region of Existence</h3>
+<br>
+<p><strong>Wrong</strong>: Not checking where curve is real</p>
+<br>
+<p><strong>Correct</strong>: Always determine where y² or similar expressions are ≥ 0</p>
+<br>
+<p><strong>Tip</strong>: Factor and analyze sign of each factor</p>
+<br>
+<h3>Mistake 4: Not Finding All Intercepts</h3>
+<br>
+<p><strong>Wrong</strong>: Only finding x-intercepts</p>
+<br>
+<p><strong>Correct</strong>: Find both x and y intercepts</p>
+<br>
+<p><strong>Tip</strong>: Set each variable to 0 separately</p>
+<br>
+<h3>Mistake 5: Incomplete Curve Drawing</h3>
+<br>
+<p><strong>Wrong</strong>: Not showing all important features</p>
+<br>
+<p><strong>Correct</strong>: Mark intercepts, asymptotes, critical points, and behavior</p>
+<br>
+<p><strong>Tip</strong>: Follow all 8 steps systematically</p>
+<br>
+<p>---</p>
+<br>
+<h2>6.5 Practice Problems with Full Solutions</h2>
+<br>
+<h3>Practice Problem 1</h3>
+<br>
+<p><strong>Question</strong>: Trace the curve y² = x³/(a - x)</p>
+<br>
+<p><strong>Solution</strong>:</p>
+<br>
+<p><strong>Symmetry</strong>: Replace y by -y: y² = x³/(a-x) → Same equation → Symmetric about x-axis</p>
+<br>
+<p><strong>Intercepts</strong>: </p>
+<ul>
+<li>x-axis: y=0 → x³=0 → x=0</li>
+<li>y-axis: x=0 → y=0</li>
+</ul>
+<br>
+<p><strong>Asymptotes</strong>:</p>
+<ul>
+<li>Vertical: x = a</li>
+<li>Horizontal: As x→∞, y²→∞ → No horizontal asymptote</li>
+</ul>
+<br>
+<p><strong>Region</strong>: For real y, need x³/(a-x) ≥ 0</p>
+<ul>
+<li>If a > 0: x < 0 or 0 < x < a</li>
+<li>If a < 0: x < a or x > 0</li>
+</ul>
+<br>
+<p><strong>Plot</strong>: Curve symmetric about x-axis, passes through origin, has vertical asymptote at x=a</p>
+<br>
+<p>---</p>
+<br>
+<h2>Study Tips</h2>
+<br>
+<ol>
+<li>**Practice step-by-step method** - don't skip steps</li>
+<li>**Memorize symmetry tests** - very useful</li>
+<li>**Learn to find asymptotes** - important for shape</li>
+<li>**Practice different curve types** - build experience</li>
+<li>**Draw neatly** - presentation matters in exam</li>
+<li>**Always check region of existence** - crucial step</li>
+<li>**Mark all important points** - intercepts, asymptotes, etc.</li>
+</ol>
+<br>
+<p>---</p>
+<br>
+<p><strong>Previous Topic</strong>: <a href="./05-Vector-Calculus.html">Vector Calculus ←</a> | <strong>Next Topic</strong>: <a href="./07-Maxima-Minima.html">Maxima & Minima →</a></p>
+<br>
+<br>
+        <div class="nav"><a href="index.html">🏠 Home</a> <a href="05-Vector-Calculus.html">← Previous</a> <a href="07-Maxima-Minima.html">Next →</a></div>
+    </div>
+</body>
+</html>
